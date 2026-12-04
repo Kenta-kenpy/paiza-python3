@@ -10844,7 +10844,66 @@ CAPSLOCKを押す操作が必ず1回必要です。
 そのため、2つの状態に記録された操作回数を比較し、小さい方を出力します。
 '''
 
-# B188
+# B188 賢者の石
+# utf-8
+# 素材の数と必要な成分量を入力
+N, X = map(int, input().split())
+
+# 素材の情報を保存するリスト
+materials = []
+
+# 各素材の成分量を入力
+for i in range(N):
+    f, w, e, a = map(int, input().split())
+
+    # 4種類の成分の合計量を計算
+    total = f + w + e + a
+
+    # 成分量と総成分量を保存
+    materials.append([f, w, e, a, total])
+
+# 最大の総成分量の最小値
+answer = float("inf")
+
+# 3個の素材の組み合わせを調べる
+for i in range(N):
+    for j in range(i + 1, N):
+        for k in range(j + 1, N):
+
+            # 3個の素材の各成分を合計
+            fire = materials[i][0] + materials[j][0] + materials[k][0]
+            water = materials[i][1] + materials[j][1] + materials[k][1]
+            earth = materials[i][2] + materials[j][2] + materials[k][2]
+            wind = materials[i][3] + materials[j][3] + materials[k][3]
+
+            # すべての成分が必要量以上か確認
+            if fire >= X and water >= X and earth >= X and wind >= X:
+
+                # 3個の素材の総成分量の最大値
+                max_total = max(
+                    materials[i][4],
+                    materials[j][4],
+                    materials[k][4]
+                )
+
+                # これまでの最小値と比較
+                if max_total < answer:
+                    answer = max_total
+
+# 賢者の石を作れない場合
+if answer == float("inf"):
+    print(-1)
+else:
+    print(answer)
+'''
+N個の素材について、火・水・土・風の成分量と総成分量をリストに保存します。
+3重の for 文で、異なる3個の素材の組み合わせをすべて調べます。
+選んだ3個の素材について、4種類の成分をそれぞれ合計します。
+すべての成分がX以上なら、賢者の石を作れる組み合わせです。
+その3個の素材の総成分量から最大値を求め、これまでの最小値と比較します。
+最後に、条件を満たす組み合わせがなければ -1、あれば最小値を出力します。
+'''
+
 # B189
 # B190
 -----------------------------------------------B191　※欠番◆
