@@ -5942,38 +5942,33 @@ weekly_cost * 85 // 100
 
 # C159 当選通知
 # utf-8
-# 標準入力を受け取る
-import sys
-input = sys.stdin.read
+# 当選番号の数と投票数を入力
+N, K = map(int, input().split())
 
-# 入力の読み込み
-data = input().splitlines()
-N, K = map(int, data[0].split())
-winning_numbers = set(map(int, data[1].split()))
-voting_numbers = list(map(int, data[2].split()))
+# 当選番号を集合に格納
+winning_numbers = set(map(int, input().split()))
 
-# 当選した投票IDを格納するリスト
+# 各投票番号を入力
+voting_numbers = list(map(int, input().split()))
+
+# 当選した投票IDを保存
 winners = []
 
-# 投票番号を順にチェック
+# 投票番号を順番に確認
 for i in range(K):
     if voting_numbers[i] in winning_numbers:
         winners.append(i + 1)
 
-# 結果の出力
+# 当選結果を出力
 if winners:
-    print("\n".join(map(str, winners)))
+    for winner in winners:
+        print(winner)
 else:
     print(-1)
 '''
-当選番号をsetで管理:
-当選番号は重複がないため、集合（set）を使うことで効率的に存在確認ができます。
-
-投票番号の確認:
-投票番号を順に調べて、setに含まれているかを確認します。含まれていれば、その投票 ID（インデックス+1）をリストに追加します。
-
-出力:
-当選した投票 ID を改行区切りで出力し、当選がない場合は -1 を出力します。
+最初に、当選番号と投票番号をそれぞれ入力します。当選番号は set に格納し、投票番号が当選番号に含まれているかを効率よく確認できるようにします。
+次に、投票番号を投票IDの小さい順に確認し、当選番号と一致した場合は、その投票IDをリストに追加します。
+最後に、当選した投票IDを1行ずつ出力します。当選者がいなければ -1 を出力します。
 '''
 
 # C160 降水量の計測
