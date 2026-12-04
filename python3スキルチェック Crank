@@ -5827,7 +5827,18 @@ if __name__ == "__main__"::
 '''
 
 
-# C157 ◆
+# C157 花のブーケ
+# utf-8
+# 標準入力からデータを受け取る
+N = int(input())  # 花の本数（使用しないが、問題文の制約からNの確認に使う）
+flowers = input().split()  # 花の種類リスト
+
+# セットを使って重複を除いた種類を数える
+unique_flowers = set(flowers)
+
+# 結果として異なる種類の数を出力
+print(len(unique_flowers))
+
 # C158 定期購読の価格計算
 # utf-8
 # N: 商品の種類数, M: 何週分計算するか
