@@ -3466,7 +3466,12 @@ else:
 d = int(input())
 print(24-d)
 
-# D413
+# D413 忘年会の案内
+# utf-8
+s = input()
+
+print("Bonenkai at " + s)
+
 # D414
 # D415
 # D416
