@@ -7022,16 +7022,27 @@ left += x
 N = int(input())
 messages = input().split()
 
-# 長さのリストを作成
-lengths = [len(m) for m in messages]
+# 最大と最小の初期値
+max_length = 0
+min_length = 100
+
+# 文字列の長さを調べる
+for m in messages:
+    length = len(m)
+
+    if length > max_length:
+        max_length = length
+
+    if length < min_length:
+        min_length = length
 
 # 最大と最小の差を出力
-print(max(lengths) - min(lengths))
+print(max_length - min_length)
 '''
-暗号メッセージの個数を表す整数 N を標準入力から受け取ります。
-スペース区切りで与えられた複数の文字列を受け取り、それらをリストとして messages に格納します。
-リスト内包表記を使って、各文字列の長さを順番に求め、新しいリスト lengths を作成しています。
-文字列の長さの 最大値 と 最小値 を求め、その差を計算して出力します。
+まず、暗号メッセージの個数を表すNと、N個の文字列を読み込みます。
+次に、最大の文字列の長さを記録するmax_lengthを0、最小の文字列の長さを記録するmin_lengthを100に初期化します。
+その後、for文を使って文字列を1つずつ取り出し、len()で文字列の長さを調べます。現在の最大値より長ければmax_lengthを更新し、現在の最小値より短ければmin_lengthを更新します。
+最後に、最大の文字列の長さから最小の文字列の長さを引き、その差を出力します。
 '''
 
 # C182 ケンケンパ
