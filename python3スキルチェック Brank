@@ -315,7 +315,6 @@ numbers = [
     [1, 1, 1, 1, 0, 1, 1]   # 9
 ]
 
-
 # 2つのディスプレイが正しい数字か判定する関数
 def check_display(a, b):
     if a in numbers and b in numbers:
@@ -323,18 +322,15 @@ def check_display(a, b):
     else:
         return False
 
-
 # 入力
 a = list(map(int, input().split()))
 b = list(map(int, input().split()))
-
 
 # 1. そのままの状態を判定
 if check_display(a, b):
     print("Yes")
 else:
     print("No")
-
 
 # 2. 対称移動
 symmetry_a = [b[0], b[5], b[4], b[3], b[2], b[1], b[6]]
@@ -344,7 +340,6 @@ if check_display(symmetry_a, symmetry_b):
     print("Yes")
 else:
     print("No")
-
 
 # 3. 回転移動
 rotate_a = [b[3], b[4], b[5], b[0], b[1], b[2], b[6]]
