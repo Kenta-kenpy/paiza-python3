@@ -415,7 +415,7 @@ print(final_position[0], final_position[1])  # 最終位置を出力
 最後に、get_final_position 関数を呼び出し、計算された最終位置を final_position に代入します。最終位置の横座標と縦座標を final_position[0] と final_position[1] から取り出し、表示します。
 '''
 
-# B017 手役の強さ(花札)
+# B017 手役の強さ(ポーカー)
 # utf-8
 class StrongestMeans:
     def __init__(self, cards):
