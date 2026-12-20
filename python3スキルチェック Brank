@@ -179,64 +179,73 @@ forループを使って、各発表の時間を処理します。forループ�
 
 # B010 サッカーのオフサイド判定
 # utf-8
-def team_lineup(players, reverse=False):
-    if reverse:
-        players = list(map(lambda x:-x, players))
-    return zip(range(1, 12), players)
+# パスを出すチームと選手番号
+T, U = input().split()
+U = int(U)
 
-def is_offside(x_player, x_passer, x_offside_line):
-    return x_passer < x_offside_line < x_player
+# チームAとチームBの選手の位置
+A = list(map(int, input().split()))
+B = list(map(int, input().split()))
 
-def get_offside_players(offence_team, diffence_team, x_passer, x_offside_line):
-    offside_players = []
-    for idx, x_p in enumerate(offence_team):
-        if is_offside(x_p, x_passer, x_offside_line):
-            offside_players.append(idx+1)
-    return offside_players
-
-def get_offside_line(diffence_team):
-    return sorted(diffence_team, reverse=True)[1]
-
-def get_opponent(name):
-    return 'A' if name == 'B' else 'B'
-
-# main
-offence_name, passer = input().split()
-team = {}
-team['A'] = list(map(int, input().split()))
-team['B'] = list(map(int, input().split()))
-
-if offence_name == 'B':
-    for t in team:
-        team[t] = list(map(lambda x:-x, team[t]))
-
-diffence_name = get_opponent(offence_name)
-offence_team = team[offence_name]
-diffence_team = team[diffence_name]
-
-x_offside_line = get_offside_line(diffence_team)
-x_passer = int(offence_team[int(passer)-1])
-
-offside_players = get_offside_players(offence_team, diffence_team, x_passer, x_offside_line)
-
-if offside_players:
-    for p in offside_players:
-        print(p)
+# 攻撃するチームと守備するチームを設定
+if T == "A":
+    offence_team = A
+    defence_team = B
+    direction = 1
 else:
-    print('None')
-'''
-与えられたサッカーの試合状況に対して、次のパスを受け取るとオフサイドと判定される選手の背番号を小さいものから順に1行ずつ出力するものです。
-まず、input()関数を使って標準入力から入力を受け取ります。1行目では攻撃するチームの名前(offence_name)と、パスを受け取る選手の背番号(passer)をスペース区切りで受け取り、
-2行目と3行目ではそれぞれ攻撃するチームの選手の背番号(team_a_numbers, team_b_numbers)をスペース区切りで受け取ります。
-次に、攻撃するチームと守備するチームの背番号をリストで保持します。if文で、offence_nameが'B'の場合、攻撃するチームと守備するチームの背番号を反転させます。
-この処理によって、攻撃するチームが必ずAチームになるようにしています。
-次に、守備するチームの最後尾から2番目の背番号を取得します。この背番号より前に攻撃するチームの選手がいる場合、オフサイドの判定が行われます。
-最後に、攻撃するチームの選手の中でオフサイドとなる選手の背番号を出力します。オフサイドとなる選手がいない場合には、"None"を出力します。
-このコードのポイントは、オフサイド判定を行うis_offside関数にあります。この関数は、与えられた選手の背番号(x_player)、パスを出した選手の背番号(x_passer)、
-そして守備するチームのオフサイドラインの背番号(x_offside_line)を受け取り、オフサイド判定を行います。
-オフサイド判定は、パスを出した選手より前方に守備するチームのオフサイドラインと、パスを受けた選手が存在する場合に成立します。
-'''
+    offence_team = B
+    defence_team = A
+    direction = -1
 
+# 攻撃方向を統一する
+# どちらのチームも、攻撃方向が大きい数値になるようにする
+offence_team = [x * direction for x in offence_team]
+defence_team = [x * direction for x in defence_team]
+
+# パスを出す選手の位置
+passer_position = offence_team[U - 1]
+
+# 相手チームのゴールラインに近い順に並べる
+defence_team.sort(reverse=True)
+
+# ゴールラインから2人目の相手選手の位置
+offside_line = defence_team[1]
+
+# 相手チームの陣に入る境界
+midfield = 55 * direction
+
+# オフサイドになる選手を調べる
+offside_players = []
+
+for i in range(11):
+
+    player_position = offence_team[i]
+
+    # 条件を確認
+    if player_position >= midfield:
+        if player_position > passer_position:
+            if player_position > offside_line:
+                offside_players.append(i + 1)
+
+# 結果を出力
+if offside_players:
+    for player in offside_players:
+        print(player)
+else:
+    print("None")
+'''
+まず、パスを出すチームと選手番号、チームAとチームBの選手の位置を読み込みます。
+次に、攻撃するチームと守備するチームを判定します。Aチームが攻撃する場合はチームAを攻撃側、チームBを守備側とします。Bチームが攻撃する場合は、その逆になります。
+ここで、AチームとBチームでは攻撃方向が異なるため、Bチームが攻撃する場合は、すべての選手のx座標にマイナス1を掛けます。これによって、どちらのチームが攻撃する場合でも、攻撃方向が数値の大きい方向に統一されます。
+次に、守備側の選手11人の位置を大きい順に並べます。その2番目の値を取得することで、敵チームのゴールラインから2人目の選手の位置、つまりオフサイドラインを求めます。
+その後、攻撃側の選手を背番号順に調べます。選手がオフサイドになるには、次の3つの条件をすべて満たす必要があります。
+1. 相手チームの陣にいること。
+2. パスを出した選手よりも前方にいること。
+3. オフサイドラインよりも前方にいること。
+条件をすべて満たした選手の背番号をリストに追加します。
+最後に、オフサイドになる選手がいれば背番号を小さい順に1行ずつ出力し、該当する選手がいなければ「None」を出力します。
+つまり、攻撃方向を統一し、守備側からオフサイドラインを求めたうえで、攻撃側の選手が3つの条件を満たしているか順番に調べるプログラムです。
+'''
 --------------------------------------------- B011　※欠番 ◆
 # B011 名刺バインダー管理
 # utf-8
