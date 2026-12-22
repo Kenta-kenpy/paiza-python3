@@ -1055,162 +1055,189 @@ print(s_y, s_x)
 --------------------------------------------- B031　※欠番 ◆
 # B031 コインのウラとオモテ
 # utf-8
-def count_black_coins(N, s):
-    board = list(s)  # 入力文字列をリストに変換してボードとして扱う
-    black_count = board.count('b')  # 最初の黒コインの数を数える
-
-    flipped = True  # 反転が行われたかどうかを表すフラグ
-    while flipped:
-        flipped = False  # 初期値は反転が行われなかったとする
-        i = 0
-        while i < N:
-            if board[i] == 'b':  # 黒コインの場合
-                j = i
-                while j < N and board[j] == 'b':
-                    j += 1
-                if i > 0 and j < N and 'w' not in board[i:j]:
-                    # 黒コインが白コインを挟めない場合、反転させる
-                    for k in range(i, j):
-                        board[k] = 'w'
-                    flipped = True  # 反転が行われたのでフラグを立てる
-            elif board[i] == 'w':  # 白コインの場合
-                j = i
-                while j < N and board[j] == 'w':
-                    j += 1
-                if i > 0 and j < N and 'b' not in board[i:j]:
-                    # 白コインが黒コインを挟めない場合、反転させる
-                    for k in range(i, j):
-                        board[k] = 'b'
-                    flipped = True  # 反転が行われたのでフラグを立てる
-            i = j
-
-    black_count = board.count('b')  # 最終的な黒コインの数を数える
-    return black_count
-
-# 入力の読み込み
 N = int(input())
-s = input().rstrip()
+s = input()
 
-# 黒コインの個数の計算
-result = count_black_coins(N, s)
+board = list(s)
 
-# 結果の出力
-print(result)
+while True:
+    # 今回の操作後の盤面を用意する
+    next_board = board.copy()
+
+    changed = False
+    i = 0
+
+    while i < N:
+        # 同じ色が連続する範囲を調べる
+        j = i
+
+        while j < N and board[j] == board[i]:
+            j += 1
+
+        # 左右の両方にコインがある場合
+        if i > 0 and j < N:
+
+            # 黒コインなら白に反転
+            if board[i] == "b":
+                for k in range(i, j):
+                    next_board[k] = "w"
+
+                changed = True
+
+            # 白コインなら黒に反転
+            else:
+                for k in range(i, j):
+                    next_board[k] = "b"
+
+                changed = True
+
+        # 次の連続部分へ移動
+        i = j
+
+    # 反転するコインがなければ終了
+    if changed == False:
+        break
+
+    # 今回の操作結果を盤面に反映
+    board = next_board
+
+# 最終的な黒コインの数
+print(board.count("b"))
 '''
-まず、count_black_coinsという関数が定義されています。この関数は、引数としてボードの横の長さを表すNとゲーム開始時のコインの並びを表す文字列sを受け取り、最終的な黒コインの数を返します。
-関数内では、boardというリストを作成し、sを文字ごとに分割して格納します。また、最初の黒コインの数を数えるための変数black_countを用意します。
-flippedというフラグ変数をTrueで初期化します。この変数は、反転が行われたかどうかを示す役割を果たします。
-次に、whileループが開始されます。ループ内では、まずflippedをFalseに設定します。これは、反転が行われなかった場合のデフォルトの状態です。
-次に、インデックスiを初期化し、iがNより小さい間ループを繰り返します。ループ内では、以下の処理が行われます。
-
-board[i]が黒コインの場合：
-jをiとし、jがN以下かつboard[j]が黒コインである間ループを繰り返します。つまり、連続する黒コインの範囲を見つけます。
-もしiより前に白コインがなく、jより後に白コインがない場合、つまり黒コインが白コインを挟めない状態であれば、その範囲のコインを反転させます。具体的には、board[i:j]の要素をすべて白コインに置き換えます。
-反転が行われた場合、flippedをTrueに設定します。
-
-board[i]が白コインの場合：
-jをiとし、jがN以下かつboard[j]が白コインである間ループを繰り返します。つまり、連続する白コインの範囲を見つけます。
-もしiより前に黒コインがなく、jより後に黒コインがない場合、つまり白コインが黒コインを挟めない状態であれば、その範囲のコインを反転させます。具体的には、board[i:j]の要素をすべて黒コインに置き換えます。
-反転が行われた場合、flippedをTrueに設定します。
-iをjの値に更新します。
-
-ループの最後で、もしflippedがTrueのままであれば、まだ反転が行われる可能性があるため、再度の反転処理を行います。これは、連続するコインの範囲に対しての反転を繰り返し行うためです。
-最後に、最終的なボードの状態で黒コインの数を数え、その結果をblack_countとして返します。
-メインの処理では、入力を受け取り、count_black_coins関数を呼び出して最終的な黒コインの数を計算し、結果を出力します。
+まず、入力された文字列をリストに変換し、ボードの状態を管理します。
+次に、while文を使って、反転できるコインがなくなるまで操作を繰り返します。
+ボードを左から順番に調べ、同じ色のコインが連続している範囲を探します。連続部分の左側と右側の両方にコインが存在する場合、その部分は両側のコインに挟まれていることになります。
+黒コインの連続部分なら白コインに、白コインの連続部分なら黒コインに反転させます。
+ただし、この問題では反転を一斉に行う必要があるため、現在のボードを直接変更せず、コピーした別のボードに反転結果を書き込みます。すべての範囲を調べ終わったら、その結果を新しいボードとして反映します。
+反転が一度も行われなかった場合は、操作を終了します。
+最後に、完成したボードに含まれる黒コインの数を count("b") で数えて出力します。
 '''
 
 # B032 デジタル計算機
 # utf-8
-class Abacus:
-    def __init__(self, width):
-        self.width = width
 
-    def get_number(self):
-        numbers = []
-        # そろばんの状態を入力
-        for _ in range(8):
-            pearls = input().strip()
-            numbers.append(list(pearls))
-        
-        result = ''
-        # 列ごとに珠の移動をシミュレーション
-        for pearls in zip(*numbers):
-            tmp = 0
-            for position, pearl in enumerate(pearls):
-                if position < 2:
-                    if position == 1 and pearl == '*':
-                        tmp += 5  # 上の桁で2つ目の珠が存在し、'*' の場合は5を加算
-                    continue
-                if position == 2:
-                    continue # 3つ目の位置は無視して次の位置へ進む
-                if position > 2:
-                    if pearl == '|':
-                        break   # '|' が現れた場合は珠の移動が終了し、ループから抜ける
-                    tmp += 1    # '|' が出現するまで、珠の移動回数をカウント
-            result += str(tmp)  # 珠の移動回数を結果に追加
+# そろばんの幅
+W = int(input())
 
-        return int(result.rjust(self.width, '0')) # 結果を指定の桁数に合わせてゼロで左詰めし、整数として返す
+# Aのそろばんを読み込む
+A = []
 
-    def get_result(self, number):
-        result = [['*' if i != 2 else '=' for _ in range(self.width)] for i in range(8)]
-        # そろばんの初期状態を生成
-        number = str(number).rjust(self.width, '0')
- 
-        # 数字をそろばんの状態に変換
-        for i, digit in enumerate(number):
-            digit = int(digit)
-            if digit < 5:
-                result[0][i] = '*'  # 上の桁の珠
-                result[1][i] = '|'  # 下の桁の珠
-            else:
-                result[0][i] = '|'  # 上の桁の珠
+for i in range(8):
+    A.append(input())
 
-            number = str(digit - 5) if digit >= 5 else str(digit)
-            # 数字が5以上の場合は珠を1つ上に移動させた後の数字
-            # 数字が5未満の場合は珠を移動させずそのままの数字
-            # 条件が真の場合、珠を1つ上に移動させた後の数字を表す文字列に変換しています。
-            # 条件が偽の場合、珠を移動させず、元の数字のままとなります。
-            # 下の桁の珠を配置
-            for j in range(3, 8):
-                if j - 3 == int(number):
-                    result[j][i] = '|'  # 下の桁の珠
+# Bのそろばんを読み込む
+B = []
 
-        # 結果を表示
-        for row in result:
-            print(''.join(row))
+for i in range(8):
+    B.append(input())
 
 
-W = int(input())  # そろばんの長さを入力
-abacus = Abacus(W)
-A = abacus.get_number()  # 数字 A のそろばんを取得
-B = abacus.get_number()  # 数字 B のそろばんを取得
-abacus.get_result(A + B)  # A + B のそろばんを表示
+# そろばんを整数に変換する関数
+def get_number(board):
+    number = 0
+
+    for i in range(W):
+        digit = 0
+
+        # 上の珠が5を表しているか確認
+        if board[1][i] == "*":
+            digit += 5
+
+        # 下の珠を数える
+        for j in range(3, 8):
+            if board[j][i] == "|":
+                break
+
+            digit += 1
+
+        # 桁の値を追加
+        number = number * 10 + digit
+
+    return number
+
+
+# AとBを整数に変換して足し算
+A_number = get_number(A)
+B_number = get_number(B)
+
+total = A_number + B_number
+
+
+# 整数をそろばんの形に変換する
+result = []
+
+# 最初はすべての珠を*にする
+for i in range(8):
+    if i == 2:
+        result.append(["="] * W)
+    else:
+        result.append(["*"] * W)
+
+
+# 足し算の結果をW桁にする
+digits = str(total).zfill(W)
+
+
+# 各桁の珠を配置する
+for i in range(W):
+    digit = int(digits[i])
+
+    # 上の珠を配置する
+    if digit < 5:
+        result[1][i] = "|"
+    else:
+        result[0][i] = "|"
+        result[1][i] = "*"
+        digit -= 5
+
+    # 下の珠を配置する
+    for j in range(digit):
+        result[3 + j][i] = "*"
+
+    if digit < 5:
+        result[3 + digit][i] = "|"
+
+
+# そろばんを8行出力する
+for i in range(8):
+    print("".join(result[i]))
 '''
-Abacus クラスのコンストラクタで、そろばんの幅（桁数）を受け取り、インスタンス変数 width に設定します。
-get_number メソッドは、そろばんの状態を入力として受け取り、その状態に対応する数値を返します。
-入力されたそろばんの状態は、8行分の文字列として受け取ります。各行は桁ごとの珠の状態を表しています。それぞれの珠は '*' または '|' のいずれかです。
-列ごとに珠の移動をシミュレーションし、数値に変換しています。具体的な処理は以下の通りです。
+1. そろばんを読み込む
+AとB、それぞれ8行の文字列をリストに格納します。
+例えば、Aのそろばんなら A[0] が一番上の行、A[7] が一番下の行になります。
+2. そろばんを整数に変換する
+get_number() 関数で、そろばんの各列を左から順番に調べます。
+- 2行目（インデックス1）が * なら5を加算する。
+- 4～8行目（インデックス3～7）では、先頭から * の数を数える。
+- | が現れたら下の珠のカウントを終了する。
+例えば、ある列の数字が8なら、上の珠で5、下の珠で3を表しています。
+そして、number = number * 10 + digit によって、各桁を順番に整数へ組み立てます。
+3. 整数同士を足し算する
+A_number = get_number(A)
+B_number = get_number(B)
 
-position と pearl には珠の位置と状態が順番に渡されます。
-position が 0 または 1 の場合、2つ目の珠の位置であることを判定しています。
-もし pearl が '*' の場合、上の桁で2つ目の珠が存在することを意味し、結果に 5 を加算します。
-position が 2 の場合、3つ目の位置であることを判定して無視します。
-position が 2 より大きい場合、下の桁の位置であることを意味します。
-もし pearl が '|' の場合、珠の移動が終了し、ループから抜けます。
-それ以外の場合、珠の移動回数を 1 加算します。
-最終的に、結果を文字列 result に追加し、指定の桁数に合わせて左詰めし、整数として返します。
+total = A_number + B_number
 
-get_result メソッドは、数値をそろばんの状態に変換して表示します。
-まず、数値 number を文字列に変換し、指定の桁数に合わせて左詰めします。
-それぞれの桁の数字をそろばんの状態に変換して result に格納します。具体的な処理は以下の通りです。
+4. 整数をそろばんに戻す
+まず、計算結果を文字列に変換します。
+digits = str(total).zfill(W)
+zfill(W) は、指定した桁数になるまで左側に 0 を追加する命令です。
 
-i と digit には桁のインデックスと数字が順番に渡されます。
-digit を整数に変換し、その値に応じて上の桁と下の桁の珠の状態を設定します。
-もし digit が 5 未満の場合、上の桁の珠に '*' を、下の桁の珠に '|' を設定します。
-もし digit が 5 以上の場合、上の桁の珠に '|' を設定します。
-digit を 5 を引いた値に変換し、その結果を number に再代入します。これにより、次の桁の珠の配置に移ります。
-下の桁の珠の位置 j が、j - 3 と number の値が一致する場合、下の桁の珠に '|' を設定します。
-最終的に、結果のそろばんの状態を表示します。
+例えば、幅が6で計算結果が3150なら、003150 になります。
+
+その後、各桁について次のように珠を配置します。
+- 5未満なら、上の珠はそのまま。
+- 5以上なら、上の珠を移動させて5を表す。
+- 残った数字の分だけ、下の珠を配置する。
+最後に8行を文字列に戻して出力します。
+
+文法	意味
+board[1][i]	2行目のi列目を取得
+range(3, 8)	3から7まで繰り返す
+break	繰り返しを終了する
+number * 10 + digit	整数に新しい桁を追加する
+str(total).zfill(W)	整数をW桁の文字列にする
+""""".join(result[i])"	リストの文字を連結する
 '''
 
 # B033 テーブルジェネレーター
