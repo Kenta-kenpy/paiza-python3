@@ -1016,8 +1016,103 @@ for i in range(N):
 配列の要素番号 i (0 ≦ i ≦ N-1) の入力4つを1つのタプルとして受け取ります。*/
 
 step5 整数の6つ組の並びを改行区切りで入力
+a_0, b_0, c_0, d_0, e_0, f_0 = map(int, input().split())
+N = int(input())
+a, b, c, d, e, f = [], [], [], [], [], []
+for i in range(N):
+    u, v, w, x, y, z = map(int, input().split())
+    a.append(u)
+    b.append(v)
+    c.append(w)
+    d.append(x)
+    e.append(y)
+    f.append(z)
+print(a_0 + 1)
+print(b_0 + 1)
+print(c_0 + 1)
+print(d_0 + 1)
+print(e_0 + 1)
+print(f_0 + 1)
+print(N + 1)
+for i in range(N):
+    print(a[i] + 1)
+    print(b[i] + 1)
+    print(c[i] + 1)
+    print(d[i] + 1)
+    print(e[i] + 1)
+    print(f[i] + 1)
+/*N 個の6ペアの入力の受け取り方の例
+6つの1次元配列で受け取る
+要素数 N の配列やリストを6つ用意し、以下を N 回行います。
+配列の要素番号 i (0 ≦ i ≦ N-1) の入力を6つ受け取ります。
+1つの2次元配列で受け取る
+要素数 (N, 6) の2次元配列やリストを用意し、以下を N 回行います。
+配列の要素番号 {i,j} (0 ≦ i ≦ N-1) (0 ≦ j ≦ 5) の入力を受け取ります。
+タプルを要素に持つ1つの1次元配列で受け取る
+要素数 N の配列やリストを1つ用意し、以下を N 回行います。
+配列の要素番号 i (0 ≦ i ≦ N-1) の入力6つを1つのタプルとして受け取ります。*/
+
 step6 整数と文字列の6つ組の並びを改行区切りで入力
+N = int(input())
+a, b, c, d, e, f = [], [], [], [], [], []
+for i in range(N):
+    u, v, w, x, y, z = input().split()
+    a.append(u)
+    b.append(int(v))
+    c.append(int(w))
+    d.append(int(x))
+    e.append(int(y))
+    f.append(int(z))
+print(N + 1)
+for i in range(N):
+    print(a[i])
+    print(b[i] + 1)
+    print(c[i] + 1)
+    print(d[i] + 1)
+    print(e[i] + 1)
+    print(f[i] + 1)
+/*N 個の6ペアの入力の受け取り方の例
+6つの1次元配列で受け取る
+要素数 N の配列やリストを6つ用意し、以下を N 回行います。
+配列の要素番号 i (0 ≦ i ≦ N-1) の入力を6つ受け取ります。
+タプルを要素に持つ1つの1次元配列で受け取る
+要素数 N の配列やリストを1つ用意し、以下を N 回行います。
+配列の要素番号 i (0 ≦ i ≦ N-1) の入力6つを1つのタプルとして受け取ります。
+空のリスト a、b、c、d、e、f を用意します。
+N 回のループでそれぞれ6つずつ入力を受け取り a、b、c、d、e、f の末尾に追加します。*/
+
 final 整数と文字列の6つ組の並びを改行区切りで入力
+A, B, C = map(int, input().split())
+N = int(input())
+a, b, c, d, e, f = [], [], [], [], [], []
+for i in range(N):
+    u, v, w, x, y, z = input().split()
+    a.append(u)
+    b.append(int(v))
+    c.append(int(w))
+    d.append(int(x))
+    e.append(int(y))
+    f.append(int(z))
+print(A + 1)
+print(B + 1)
+print(C + 1)
+print(N + 1)
+for i in range(N):
+    print(a[i])
+    print(b[i] + 1)
+    print(c[i] + 1)
+    print(d[i] + 1)
+    print(e[i] + 1)
+    print(f[i] + 1)
+/*N 個の6ペアの入力の受け取り方の例
+6つの1次元配列で受け取る
+要素数 N の配列やリストを6つ用意し、以下を N 回行います。
+配列の要素番号 i (0 ≦ i ≦ N-1) の入力を6つ受け取ります。
+タプルを要素に持つ1つの1次元配列で受け取る
+要素数 N の配列やリストを1つ用意し、以下を N 回行います。
+配列の要素番号 i (0 ≦ i ≦ N-1) の入力6つを1つのタプルとして受け取ります。
+空のリスト a、b、c、d、e、f を用意します。
+N 回のループでそれぞれ6つずつ入力を受け取り a、b、c、d、e、f の末尾に追加します。*/
 
 <文字列の並びを半角スペース区切り+整数と文字列の2つ組の並びを改行区切りで入力>
 step1 整数の並び2つを改行区切りで入力1
