@@ -1292,91 +1292,126 @@ generate_output(headers, data)関数は、generate_table()関数を呼び出し�
 
 # B034 ロボットの歩行実験
 # utf-8
-# 入力値の読み込み
-sp_x, sp_y = map(int, input().split())  # 初期位置
-move_forward, move_right, move_backward, move_left = map(int, input().split())  # 移動量
-mCN = int(input())  # 移動コマンドの数
-move_command = [list(map(str, input().split())) for _ in range(mCN)]  # 移動コマンド
 
-current_state = 0
-# 0 : F (前進)
-# 1 : R (右に移動)
-# 2 : B (後退)
-# 3 : L (左に移動)
+# 初期座標
+x, y = map(int, input().split())
 
-for i in range(mCN):
-    if move_command[i][0] == 'm':  # 移動コマンド
-        if move_command[i][1] == 'F':  # 前進
-            if current_state == 0:
-                sp_y += move_forward
-            elif current_state == 1:
-                sp_x += move_forward
-            elif current_state == 2:
-                sp_y -= move_forward
-            elif current_state == 3:
-                sp_x -= move_forward
-        elif move_command[i][1] == 'R':  # 右に移動
-            if current_state == 0:
-                sp_x += move_right
-            elif current_state == 1:
-                sp_y -= move_right
-            elif current_state == 2:
-                sp_x -= move_right
-            elif current_state == 3:
-                sp_y += move_right
-        elif move_command[i][1] == 'B':  # 後退
-            if current_state == 0:
-                sp_y -= move_backward
-            elif current_state == 1:
-                sp_x -= move_backward
-            elif current_state == 2:
-                sp_y += move_backward
-            elif current_state == 3:
-                sp_x += move_backward
-        elif move_command[i][1] == 'L':  # 左に移動
-            if current_state == 0:
-                sp_x -= move_left
-            elif current_state == 1:
-                sp_y += move_left
-            elif current_state == 2:
-                sp_x += move_left
-            elif current_state == 3:
-                sp_y -= move_left
-    elif move_command[i][0] == 't':  # 回転コマンド
-        if move_command[i][1] == 'R':  # 右に回転
-            current_state = (current_state + 1) % 4
-        elif move_command[i][1] == 'B':  # 後ろ向きに回転
-            current_state = (current_state + 2) % 4
-        elif move_command[i][1] == 'L':  # 左に回転
-            current_state = current_state - 1
-            if current_state == -1:
-                current_state = 3
+# 前・右・後・左への移動距離
+distance = list(map(int, input().split()))
 
-    # 座標の範囲を制限
-    if sp_x < -1000:
-        sp_x = -1000
-    elif sp_x > 1000:
-        sp_x = 1000
-    if sp_y < -1000:
-        sp_y = -1000
-    elif sp_y > 1000:
-        sp_y = 1000
+# ロボットの向き
+# 0: 前、1: 右、2: 後、3: 左
+direction = 0
 
-# 結果を出力
-print(sp_x, sp_y)
+# 命令の数
+N = int(input())
+
+# 命令を順番に処理する
+for i in range(N):
+    command, way = input().split()
+
+    # 方向を数字に変換する
+    if way == "F":
+        move_direction = 0
+    elif way == "R":
+        move_direction = 1
+    elif way == "B":
+        move_direction = 2
+    else:
+        move_direction = 3
+
+    # 移動命令の場合
+    if command == "m":
+
+        # 現在の向きと移動方向から、実際の方向を求める
+        actual_direction = (direction + move_direction) % 4
+
+        # 前・右・後・左に応じて座標を更新する
+        if actual_direction == 0:
+            y += distance[move_direction]
+        elif actual_direction == 1:
+            x += distance[move_direction]
+        elif actual_direction == 2:
+            y -= distance[move_direction]
+        else:
+            x -= distance[move_direction]
+
+    # 方向転換命令の場合
+    else:
+        direction = (direction + move_direction) % 4
+
+# 最終座標を出力
+print(x, y)
 '''
-与えられた入力に基づいてロボットの移動をシミュレートし、最終的な座標を出力するものです。以下、コードの解説をします。
+1. 初期座標と移動距離を読み込む
+最初にロボットの初期位置を x と y に格納します。
 
-最初に、初期位置と移動量、移動コマンドの数を入力します。
-次に、移動コマンドを入力します。移動コマンドは、移動（'m'）か回転（'t'）のどちらかであり、移動の場合は方向（'F', 'R', 'B', 'L'）も指定されます。
-ロボットの現在の状態を表す変数 current_state を初期化します。0は前進（F）、1は右に移動（R）、2は後退（B）、3は左に移動（L）を表します。
-移動コマンドの数だけループを実行します。
-ループ内では、移動コマンドが移動の場合と回転の場合に分かれます。
-移動の場合は、現在の状態に応じて座標を更新します。例えば、前進の場合は現在の状態に応じて sp_x や sp_y を増減させます。
-回転の場合は、現在の状態を変更します。右回転（R）の場合は現在の状態に1を加え、後ろ向きに回転（B）の場合は2を加えます。左回転（L）の場合は現在の状態から1を引きますが、-1になる場合は3に戻します。
-移動後に、座標の範囲を制限します。sp_x や sp_y が範囲外（-1000未満または1000を超える）の場合は、最小値または最大値に制限します。
-最後に、最終的な座標 sp_x と sp_y を出力します。
-このコードは、与えられた移動コマンドに従ってロボットを移動させ、最終的な座標を制限しながら計算します。移動と回転の操作を適切に行い、最終的な座標を正確に計算できるようになっています。
+次に、前・右・後・左の移動距離を distance というリストに格納します。
+
+それぞれの位置は次の方向に対応します。
+リストの位置	方向	移動距離
+distance[0]	前	2
+distance[1]	右	1
+distance[2]	後	1
+distance[3]	左	1
+
+2. ロボットの向きを管理する
+direction という変数で、ロボットが現在どちらを向いているかを管理します。
+数値	向き
+0	前
+1	右
+2	後
+3	左
+最初は必ず前を向いているので、direction = 0 です。
+
+3. 命令の方向を数字に変換する
+入力される "F", "R", "B", "L" を、それぞれ 0, 1, 2, 3 に変換します。
+
+こうしておくと、方向転換を計算式で処理できるようになります。
+
+4. 移動命令を処理する
+actual_direction = (direction + move_direction) % 4
+
+現在のロボットの向きと、命令で指定された方向を足すことで、実際に移動する方向を求めます。
+
+例えば、ロボットが右を向いている状態で「前方向に移動」と命令された場合、
+現在の向き：1（右）
+命令の方向：0（前）
+
+1 + 0 = 1（右）
+となります。
+
+また、右を向いている状態で「右方向に移動」と命令された場合は、
+現在の向き：1（右）
+命令の方向：1（右）
+
+1 + 1 = 2（後）
+となります。
+
+ここで % 4 を使用しているのは、方向が4種類しかないためです。
+
+例えば、3 + 1 = 4 になった場合も、4 % 4 = 0 となり、前方向に戻ります。
+
+実際の座標更新では、
+- 前なら y を増やす。
+- 右なら x を増やす。
+- 後なら y を減らす。
+- 左なら x を減らす。
+という処理を行います。
+
+なお、移動距離にはロボットから見た方向に対応する distance[move_direction] を使用します。
+
+5. 方向転換命令を処理する
+方向転換の場合は、ロボットの向きを更新します。
+direction = (direction + move_direction) % 4
+
+例えば、現在右を向いている状態で左方向に方向転換すると、
+1 + 3 = 4
+4 % 4 = 0
+
+となり、前向きになります。
+6. 最終座標を出力する
+すべての命令を処理したら、最後に x と y を出力します。
 '''
 
 # B035 ジョギングランキング
