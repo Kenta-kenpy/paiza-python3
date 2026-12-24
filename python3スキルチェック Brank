@@ -1485,64 +1485,154 @@ top_post リストと top_this リストを比較し、各記録の変動を判�
 
 # B036 大統領選挙
 # utf-8
-def calculate_winner(candidate_num, candidates, voter_num, voter_preferences):
-    voted_candidates = [0] * (candidate_num + 1)  # 候補者ごとの得票数を保持するリスト
-    repub_vote = 0  # 共和党候補の得票数
-    demo_vote = 0  # 民主党候補の得票数
 
-    # 最初の投票
-    for preferences in voter_preferences:
-        for check in range(2):
-            for candidate in preferences:
-                if candidates[candidate] == check:
-                    voted_candidates[candidate] += 1  # 候補者の得票数をインクリメント
-                    break
+# 候補者の人数
+M = int(input())
 
-    # 最初の投票結果
-    repub = max((c for c in range(1, candidate_num + 1) if candidates[c] == 0), key=lambda x: voted_candidates[x])
-    demo = max((c for c in range(1, candidate_num + 1) if candidates[c] == 1), key=lambda x: voted_candidates[x])
+# 候補者の所属政党
+parties = [""]
 
-    # 最後の投票
-    for preferences in voter_preferences:
+for i in range(M):
+    parties.append(input())
+
+
+# 投票者の人数
+N = int(input())
+
+# 投票者の選好順位
+voters = []
+
+for i in range(N):
+    preferences = list(map(int, input().split()))
+    voters.append(preferences)
+
+
+# ==================================
+# 予備選挙
+# ==================================
+
+# 候補者ごとの得票数
+votes = [0] * (M + 1)
+
+for preferences in voters:
+
+    # 共和党と民主党、それぞれの予備選挙に投票する
+    for party in ["Republican", "Democratic"]:
+
+        # 選好順位の高い候補者から確認する
         for candidate in preferences:
-            if candidate == repub:
-                repub_vote += 1
-                break
-            elif candidate == demo:
-                demo_vote += 1
+
+            if parties[candidate] == party:
+                votes[candidate] += 1
                 break
 
-    # 結果の出力
-    if repub_vote > demo_vote:
-        return repub
-    else:
-        return demo
 
-# 入力
-candidate_num = int(input())  # 候補者数の入力
-candidates = [0] * (candidate_num + 1)  # 候補者の所属パーティーを保持するリスト
-for i in range(1, candidate_num + 1):
-    if input() == "Republican":
-        candidates[i] = 0
-    else:
-        candidates[i] = 1
+# ==================================
+# 各党の代表を決定
+# ==================================
 
-voter_num = int(input())  # 投票者数の入力
-voter_preferences = []  # 投票者の選好順位を保持するリスト
-for _ in range(voter_num):
-    preferences = list(map(int, input().split()))  # 投票者の選好順位をリストとして入力
-    voter_preferences.append(preferences)
+# 共和党の代表
+republican_winner = 0
+republican_max = -1
 
-# 勝者の計算
-winner = calculate_winner(candidate_num, candidates, voter_num, voter_preferences)
+for i in range(1, M + 1):
 
-# 結果の出力
-print(winner)
+    if parties[i] == "Republican":
+
+        if votes[i] > republican_max:
+            republican_max = votes[i]
+            republican_winner = i
+
+
+# 民主党の代表
+democratic_winner = 0
+democratic_max = -1
+
+for i in range(1, M + 1):
+
+    if parties[i] == "Democratic":
+
+        if votes[i] > democratic_max:
+            democratic_max = votes[i]
+            democratic_winner = i
+
+
+# ==================================
+# 本選挙
+# ==================================
+
+republican_votes = 0
+democratic_votes = 0
+
+for preferences in voters:
+
+    # 選好順位を上から確認する
+    for candidate in preferences:
+
+        if candidate == republican_winner:
+            republican_votes += 1
+            break
+
+        elif candidate == democratic_winner:
+            democratic_votes += 1
+            break
+
+
+# ==================================
+# 大統領を決定
+# ==================================
+
+if republican_votes > democratic_votes:
+    print(republican_winner)
+else:
+    print(democratic_winner)
 '''
-calculate_winner 関数は、候補者数、候補者の所属パーティー、投票者数、投票者の選好順位を受け取り、最終的な勝者を計算する関数です。共和党候補と民主党候補の得票数を数えて、最終的な勝者を決定します。
-入力値を受け取ります。まず、候補者数と候補者の所属パーティーを入力し、その後、投票者数と各投票者の選好順位を入力します。
-calculate_winner 関数を使用して最終的な勝者を計算し、結果を出力します。
-このコードでは、最初の投票で各候補者の得票数をカウントし、その結果から共和党候補と民主党候補を決定します。その後、最後の投票で選好順位に基づいて得票数をカウントし、最終的な勝者を決定します。最終的な勝者の候補者番号が返され、結果が出力されます。
+① 候補者の情報を読み込む
+最初に候補者の人数 M を読み込みます。
+次に、各候補者が共和党と民主党のどちらに所属しているかを読み込み、parties というリストに保存します。
+このとき、リストの添字と候補者番号を一致させるため、最初に空文字を1つ入れています。
+例えば、候補者1が共和党、候補者2が民主党なら、リストには次のように保存されます。
+- parties[1] は "Republican"
+- parties[2] は "Democratic"
+これにより、候補者番号を使って所属政党を簡単に調べられます。
+② 投票者の情報を読み込む
+次に、投票者の人数 N を読み込みます。
+その後、各投票者の選好順位を読み込み、voters というリストに保存します。
+例えば、ある投票者の選好順位が「1、4、3、2、5」なら、その順番のままリストに保存します。
+この数字は、投票者が支持したい候補者の順番を表しています。数字が小さい順という意味ではなく、左から順に優先順位が高くなっています。
+③ 予備選挙の得票数を集計する
+ここから最初の選挙が始まります。
+votes というリストを用意し、候補者ごとの得票数を管理します。
+最初は全候補者の得票数を0にしておきます。
+次に、投票者を1人ずつ確認します。
+ここで重要なのは、各投票者は共和党と民主党の両方の予備選挙に投票するということです。
+そのため、まず共和党を指定して選好順位を上から確認します。
+共和党の候補者が見つかったら、その候補者の得票数を1増やします。そして、その政党の予備選挙については、それ以上候補者を探す必要がないため、break で繰り返しを終了します。
+続いて民主党を指定し、同じように選好順位を上から確認します。
+民主党の候補者が見つかったら、その候補者の得票数を1増やします。
+この処理をすべての投票者について行うことで、両党の予備選挙の得票数が集計されます。
+④ 各党の代表を決定する
+予備選挙の集計が終わったら、共和党と民主党それぞれで、最も得票数が多かった候補者を探します。
+まず共和党の代表を決めます。
+共和党に所属する候補者だけを対象にして、得票数を比較します。
+現在の最大得票数を republican_max に保存し、それより大きな得票数を持つ候補者が見つかったら、最大得票数と代表候補者の番号を更新します。
+共和党の候補者をすべて確認すると、最も得票数が多かった候補者が共和党の代表になります。
+民主党についても、同じ処理を行います。
+こちらは democratic_max を使って最大得票数を管理し、民主党の代表を決定します。
+これで本選挙に進む2人が決まります。
+⑤ 本選挙の得票数を集計する
+次に、決定した共和党と民主党の代表2人で本選挙を行います。
+本選挙では、各投票者の選好順位を上から確認します。
+ただし、予備選挙とは異なり、今回は2人の代表候補者だけが投票対象です。
+選好順位を確認していき、共和党の代表が先に見つかった場合は、共和党の得票数を1増やします。
+民主党の代表が先に見つかった場合は、民主党の得票数を1増やします。
+どちらかの代表に投票した時点で、その投票者の確認を終了します。
+この処理をすべての投票者について行い、本選挙の得票数を集計します。
+⑥ 大統領を決定する
+最後に、共和党と民主党の代表の得票数を比較します。
+共和党の得票数が多ければ、共和党の代表候補者番号を出力します。
+そうでなければ、民主党の代表候補者番号を出力します。
+問題の条件で、同じ得票数になることはないと保証されているため、この比較だけで勝者を決定できます。
 '''
 
 # B037 幸運な1年
