@@ -3486,7 +3486,13 @@ if d <= 25:
 else:
     print("No")
 
-# D415
+# D415 年越しそば
+# utf-8
+n = int(input())
+a = int(input())
+
+print(n*a)
+
 # D416
 # D417
 # D418
