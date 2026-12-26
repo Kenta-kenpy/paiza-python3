@@ -2341,67 +2341,120 @@ for problem in problems:
 # utf-8
 import math
 
-class B046:
-    def __init__(self, rounds):
-        # 同心円の数
-        self.rounds = int(rounds)
-        # 現在位置の同心円番号
-        self.now_around = None
-        # 現在位置の方角
-        self.now_direction = None
-        # 目的地の同心円番号
-        self.purpose_around = None
-        # 目的地の方角
-        self.purpose_direction = None
-        # 最短距離
-        self.distance = None
+# 同心円の数
+N = int(input())
 
-    def set_now_position_info(self, info):
-        # 現在位置の同心円番号と方角を設定
-        self.now_around, self.now_direction = info.split()
+# 現在地の円の番号と方角
+n1, d1 = input().split()
 
-    def set_purpose_position_info(self, info):
-        # 目的地の同心円番号と方角を設定
-        self.purpose_around, self.purpose_direction = info.split()
+# 目的地の円の番号と方角
+n2, d2 = input().split()
 
-    def calculation_shortest_distance(self):
-        # 方向の組み合わせパターン
-        check_direction = self.now_direction + self.purpose_direction
-        one_line_direction = ["NS", "SN", "WE", "EW", "NN", "SS", "WW", "EE"]
+# 円の番号を整数に変換する
+n1 = int(n1)
+n2 = int(n2)
 
-        if check_direction in one_line_direction:
-            if self.now_direction == self.purpose_direction:
-                # 同じ直線上にいる場合は、直線距離のみ
-                self.distance = abs(int(self.now_around) - int(self.purpose_around)) * 100
-            else:
-                # 直線上にいる場合は、同心円同士の距離を加算
-                self.distance = (int(self.now_around) + int(self.purpose_around)) * 100
-        else:
-            if int(self.now_around) < int(self.purpose_around):
-                # 短い方向に半周し、直線距離を加算
-                self.distance = abs(int(self.now_around) - int(self.purpose_around)) * 100 + math.pi * 100 * int(self.now_around) / 2
-            elif int(self.now_around) > int(self.purpose_around):
-                # 短い方向に半周し、直線距離を加算
-                self.distance = abs(int(self.now_around) - int(self.purpose_around)) * 100 + math.pi * 100 * int(self.purpose_around) / 2
-            else:
-                # 同心円上の同じ位置にいる場合は、半周距離のみ
-                self.distance = math.pi * 100 * int(self.purpose_around) / 2
+# 円の番号から、それぞれの半径を求める
+r1 = n1 * 100
+r2 = n2 * 100
 
-        return self.distance
+# 方角の組み合わせを作る
+direction = d1 + d2
 
-N = input().strip()  # 同心円の数を入力
-B046 = B046(N)  # B046クラスのインスタンスを生成
-B046.set_now_position_info(input().strip())  # 現在位置情報を入力
-B046.set_purpose_position_info(input().strip())  # 目的地情報を入力
-B046.calculation_shortest_distance()  # 最短距離を計算
-print("{:.9f}".format(B046.distance))  # 最短距離を表示
+# 最短距離
+distance = 0
+
+# ① 同じ方角の場合
+if d1 == d2:
+
+    # 2つの円の半径の差が移動距離になる
+    distance = abs(r1 - r2)
+
+# ② 正反対の方角の場合
+elif direction == "NS" or direction == "SN" or direction == "EW" or direction == "WE":
+
+    # 中心を通るため、2つの半径を足す
+    distance = r1 + r2
+
+# ③ 隣り合う方角の場合
+else:
+
+    # 内側にある円の半径を調べる
+    if r1 < r2:
+        inner_radius = r1
+    else:
+        inner_radius = r2
+
+    # 円周を4分の1周する距離を求める
+    arc_distance = inner_radius * math.pi / 2
+
+    # 円の半径の差と円周の移動距離を足す
+    distance = abs(r1 - r2) + arc_distance
+
+# 小数点以下9桁で出力する
+print("{:.9f}".format(distance))
 '''
-このコードは、同心円状の道路が配置された環境で、現在位置と目的地の情報から最短距離を計算しています。
-B046 クラスは、最短距離の計算と情報の設定を行うためのメソッドを提供します。インスタンス化された B046 オブジェクトを使用して、現在位置情報と目的地情報を設定し、最短距離を計算します。
-set_now_position_info メソッドは、現在位置情報を設定します。文字列として渡された情報を分割して、現在の同心円位置と方角を設定します。
-set_purpose_position_info メソッドは、目的地情報を設定します。文字列として渡された情報を分割して、目的地の同心円位置と方角を設定します。
-calculation_shortest_distance メソッドは、現在位置と目的地から最短距離を計算します。まず、現在位置と目的地の方角の組み合わせをチェックし、直線上に位置する場合と曲線上に位置する場合で処理を分岐します。最短距離を計算して distance 属性に代入します。
-メインの処理部分では、入力から同心円の数、現在位置情報、目的地情報を受け取り、B046 クラスのインスタンスを生成し、必要な情報を設定します。最後に最短距離を計算して表示します。
+1. ライブラリの読み込み
+最初に math を読み込んでいます。
+この問題では、円周を4分の1周する距離を計算するために円周率 π を使用します。
+Pythonでは math.pi と書くことで、円周率を利用できます。
+2. 入力データの読み込み
+最初の入力では、同心円の数を受け取ります。
+次の2行では、現在地と目的地の情報をそれぞれ読み込みます。
+それぞれの情報には、円の番号と方角が含まれています。
+例えば、2 E なら、中心から2番目の円にあり、方角は東という意味です。
+input().split() を使うことで、入力された文字列を空白で分割し、円の番号と方角を別々の変数に格納しています。
+円の番号は最初は文字列として読み込まれるため、後で int() を使って整数に変換します。
+3. 円の半径を計算する
+次に、現在地と目的地の円の半径を求めています。
+この町では、中心から100メートルおきに道路が配置されています。
+そのため、円の番号に100を掛ければ半径が求められます。
+例えば、2番目の円なら200メートル、5番目の円なら500メートルです。
+このように、あらかじめ半径を計算して変数に保存しておけば、後の距離計算を簡単にできます。
+4. 方角の組み合わせを作る
+現在地と目的地の方角を連結して、1つの文字列にしています。
+例えば、現在地が東で目的地が南なら、ES という文字列になります。
+これを利用して、2つの方角が同じなのか、正反対なのか、それとも隣り合っているのかを判定します。
+また、最短距離を保存するための変数 distance も初期値の0で用意しています。
+5. 同じ方角の場合
+最初の条件分岐では、現在地と目的地の方角が同じかどうかを判定しています。
+例えば、現在地が東の2番目の円、目的地が東の5番目の円だった場合、どちらも東方向にあります。
+この場合、円周に沿って移動する必要はありません。
+同じ方向に伸びる道路を利用して、現在地から目的地まで直線的に移動できます。
+したがって、2つの半径の差を求めれば、それが移動距離になります。
+ここでは abs() を使用しています。
+abs() は絶対値を求める関数です。
+例えば、200から500を引くとマイナスになりますが、移動距離は負の値にはなりません。
+そのため、絶対値を利用して正の距離を求めています。
+6. 正反対の方角の場合
+次の条件分岐では、現在地と目的地が正反対の方角にあるかどうかを判定しています。
+北と南、東と西の組み合わせが該当します。
+例えば、現在地が南の4番目の円、目的地が北の3番目の円だった場合です。
+この場合、中心を経由して移動する経路が最短になります。
+現在地から中心までの距離は400メートル、中心から目的地までの距離は300メートルです。
+そのため、2つの半径を足し合わせることで、移動距離を求められます。
+なお、方角の組み合わせは文字列の順番も考慮する必要があります。
+北から南への移動だけでなく、南から北への移動もあるため、両方のパターンを条件に含めています。
+東西についても同様です。
+7. 隣り合う方角の場合
+最後の else では、これまでの条件に該当しない方角の組み合わせを処理します。
+つまり、北と東、東と南、南と西、西と北のように、隣り合う方角の場合です。
+この場合は、中心を通る経路だけでなく、円周に沿って移動する経路も考える必要があります。
+まず、現在地と目的地のうち、どちらの円が内側にあるかを調べます。
+半径の小さいほうを inner_radius に保存します。
+これは、円周に沿って移動するとき、内側の円を利用したほうが移動距離を短くできるためです。
+次に、内側の円周を4分の1周する距離を計算します。
+円周の長さは「半径×2×円周率」で求められます。
+その4分の1なので、計算式は「半径×円周率÷2」になります。
+Pythonでは、円周率を math.pi で取得できます。
+最後に、現在地と目的地の半径の差を足し合わせます。
+これによって、内側の円周を4分の1周し、目的地のある円まで移動する経路の距離が求められます。
+8. 最短距離を出力する
+最後に、計算した距離を出力します。
+ここでは "{:.9f}".format(distance) を使用しています。
+これは、計算結果を小数点以下9桁まで表示するための書き方です。
+この問題では、小数点以下の誤差が0.0001以下であれば正解と判定されます。
+そのため、小数点以下9桁まで表示しておけば、十分な精度を確保できます。
 '''
 
 # B047 ホームポジション
