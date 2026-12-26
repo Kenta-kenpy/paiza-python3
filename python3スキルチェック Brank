@@ -1983,71 +1983,135 @@ for row in s1: print("".join(row)): 生成された最終的な模様を出力�
 
 # B042 横入りするネコ
 # utf-8
+
+# 猫の並び順をすべて作成し、
+# 不満度の条件を満たす並び順の食事時間を調べる関数
 def check_cat(cat_num, M, cat_info, eat_time_info, cat_line):
-    # 猫の順番を組み合わせて全パターンを調べる再帰関数
+
+    # すべての猫の順番が決まった場合
     if len(cat_line) == cat_num:
+
+        # 現在の並び順で発生する不満度を計算する
         cat_M = check_M(cat_num, cat_info, cat_line)
+
+        # 不満度の合計が許容値M以内の場合
         if cat_M <= M:
+
+            # 現在の並び順で全員が食べ終わるまでの時間を計算する
             eat_time = check_eat_time(cat_num, cat_info, cat_line)
+
+            # 計算した食事時間を集合に追加する
             eat_time_info.add(eat_time)
+
     else:
+
+        # まだ順番が決まっていない猫を探す
         for i in range(cat_num):
+
+            # 猫の番号は1から始まるため、iに1を足す
+            # すでに並び順に登録されていない猫なら
             if i + 1 not in cat_line:
+
+                # 現在の並び順をコピーする
                 new_cat_line = cat_line.copy()
+
+                # 新しい猫を並び順の最後に追加する
                 new_cat_line.append(i + 1)
+
+                # 新しい並び順を使って、再帰的に次の猫を並べる
                 check_cat(cat_num, M, cat_info, eat_time_info, new_cat_line)
 
 
+# 並び順によって発生する不満度の合計を計算する関数
 def check_M(cat_num, cat_info, cat_line):
-    # 各猫の不満度の合計を計算する関数
+
+    # 各猫が順番を抜かされた回数を記録するリスト
     cat_M = [0] * cat_num
+
+    # 猫の並び順を保存するリスト
     cat_line_info = [0] * cat_num
+
+    # 全猫の不満度の合計
     sum_cat_M = 0
 
+    # cat_lineの内容をcat_line_infoにコピーする
     for index, value in enumerate(cat_line):
         cat_line_info[index] = value
 
+    # 2番目以降の猫について調べる
     for i in range(1, cat_num):
+
+        # 現在の猫より前に並んでいる猫を調べる
         for j in range(i):
+
+            # 元の順番より後ろにいた猫が前に来ている場合
             if cat_line_info[i] < cat_line_info[j]:
+
+                # 順番を抜かされた猫の回数を1増やす
                 cat_M[cat_line_info[i] - 1] += 1
 
+    # 各猫の不満度に、順番を抜かされた回数を掛けて合計する
     for i in range(cat_num):
         sum_cat_M += cat_M[i] * cat_info[i][1]
 
+    # 不満度の合計を返す
     return sum_cat_M
 
 
+# 全員が食べ終わるまでの時間を計算する関数
 def check_eat_time(cat_num, cat_info, cat_line):
-    # 各猫の食事時間の合計を計算する関数
+
+    # 現在までに食べ終わった猫の食事時間の合計
     eat_time = 0
+
+    # それまでに食べ終わった猫の食事時間
     eat_time_sum = 0
+
+    # 猫の並び順を保存するリスト
     cat_line_info = [0] * cat_num
 
+    # cat_lineの内容をcat_line_infoにコピーする
     for index, value in enumerate(cat_line):
         cat_line_info[index] = value
 
+    # 並び順に従って、各猫が食べ終わるまでの時間を計算する
     for i in range(cat_num):
+
+        # それまでに食べ終わった時間と、現在の猫の食事時間を足す
         eat_time += eat_time_sum + cat_info[cat_line_info[i] - 1][0]
+
+        # 現在の猫の食事時間を、次の猫の待ち時間に加える
         eat_time_sum += cat_info[cat_line_info[i] - 1][0]
 
+    # 全員が食べ終わるまでの時間を返す
     return eat_time
 
-
+# 猫の数cat_numと、許容される不満度Mを入力する
 cat_num, M = map(int, input().split())
 
+# 各猫の食事時間と不満度を保存するリスト
 cat_info = []
+
 for _ in range(cat_num):
+
+    # 1匹分の食事時間と不満度を読み込む
     cat_info.append(list(map(int, input().split())))
 
+# 不満度の条件を満たした並び順の食事時間を保存する集合
 eat_time_info = set()
+
+# 現在作成している猫の並び順
 cat_line = []
 
+# すべての猫の並び順を調べる
 check_cat(cat_num, M, cat_info, eat_time_info, cat_line)
 
+# 条件を満たす食事時間の中から最小値を取得する
 min_eat_time = min(eat_time_info)
 
+# 最小の食事時間を出力する
 print(min_eat_time)
+
 '''
 check_cat関数:
 引数:
