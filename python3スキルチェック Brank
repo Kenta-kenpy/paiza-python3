@@ -2721,61 +2721,160 @@ for ticket in valid_tickets: print(ticket): 有効/無効なチケットのリ�
 # B051 ◆
 # B052 積もる粒子
 # utf-8
+
+# 地形をシミュレーションする関数
 def simulate_landscape(H, W, N, particles):
+
+    # H行W列の二次元リストを作成する
+    # 最初はすべての地点の高さを0にする
     landscape = [[0] * W for _ in range(H)]
-    
+
+    # 指定された座標がマップの範囲内にあるか確認する関数
     def is_valid_position(x, y):
-        return 0 <= x < W and 0 <= y < H
-    
+
+        # xが0以上W未満、yが0以上H未満なら範囲内
+        if 0 <= x < W and 0 <= y < H:
+            return True
+        else:
+            return False
+
+    # 現在地の隣接地点から、最も低い地点を探す関数
     def get_lowest_neighbor(x, y):
+
+        # 最初は現在地の高さを最も低い高さとして設定する
         lowest_height = landscape[y][x]
+
+        # 最初は移動先を現在地に設定する
         lowest_position = (x, y)
-        
-        # Check north neighbor
-        if is_valid_position(x, y - 1) and landscape[y - 1][x] < lowest_height:
-            lowest_height = landscape[y - 1][x]
-            lowest_position = (x, y - 1)
-        
-        # Check east neighbor
-        if is_valid_position(x + 1, y) and landscape[y][x + 1] < lowest_height:
-            lowest_height = landscape[y][x + 1]
-            lowest_position = (x + 1, y)
-        
-        # Check south neighbor
-        if is_valid_position(x, y + 1) and landscape[y + 1][x] < lowest_height:
-            lowest_height = landscape[y + 1][x]
-            lowest_position = (x, y + 1)
-        
-        # Check west neighbor
-        if is_valid_position(x - 1, y) and landscape[y][x - 1] < lowest_height:
-            lowest_height = landscape[y][x - 1]
-            lowest_position = (x - 1, y)
-        
+
+        # 北の地点を調べる
+        # y座標を1減らすと北に移動する
+        if is_valid_position(x, y - 1):
+
+            # 北の地点が現在地より低い場合
+            if landscape[y - 1][x] < lowest_height:
+
+                # 最も低い高さを更新する
+                lowest_height = landscape[y - 1][x]
+
+                # 移動先を北の地点に変更する
+                lowest_position = (x, y - 1)
+
+        # 東の地点を調べる
+        # x座標を1増やすと東に移動する
+        if is_valid_position(x + 1, y):
+
+            # 東の地点が現在までに見つかった最も低い地点より低い場合
+            if landscape[y][x + 1] < lowest_height:
+
+                # 最も低い高さを更新する
+                lowest_height = landscape[y][x + 1]
+
+                # 移動先を東の地点に変更する
+                lowest_position = (x + 1, y)
+
+        # 南の地点を調べる
+        # y座標を1増やすと南に移動する
+        if is_valid_position(x, y + 1):
+
+            # 南の地点が現在までに見つかった最も低い地点より低い場合
+            if landscape[y + 1][x] < lowest_height:
+
+                # 最も低い高さを更新する
+                lowest_height = landscape[y + 1][x]
+
+                # 移動先を南の地点に変更する
+                lowest_position = (x, y + 1)
+
+        # 西の地点を調べる
+        # x座標を1減らすと西に移動する
+        if is_valid_position(x - 1, y):
+
+            # 西の地点が現在までに見つかった最も低い地点より低い場合
+            if landscape[y][x - 1] < lowest_height:
+
+                # 最も低い高さを更新する
+                lowest_height = landscape[y][x - 1]
+
+                # 移動先を西の地点に変更する
+                lowest_position = (x - 1, y)
+
+        # 最も低い地点の座標を返す
         return lowest_position
-    
+
+    # 指定されたすべての粒子を順番に落とす
     for x, y in particles:
+
+        # 粒子が固定されるまで移動を繰り返す
         while True:
+
+            # 現在地の隣接地点から最も低い地点を調べる
             lowest_neighbor = get_lowest_neighbor(x, y)
+
+            # 移動先が現在地と同じ場合
+            # つまり、現在地より低い隣接地点がない場合
             if lowest_neighbor == (x, y):
+
+                # 現在地に粒子が固定されるため、高さを1増やす
                 landscape[y][x] += 1
+
+                # この粒子の移動を終了する
                 break
+
             else:
+
+                # 最も低い地点に粒子を移動させる
                 x, y = lowest_neighbor
-    
+
+                # 移動先で再び隣接地点の高さを調べる
+
+    # すべての粒子を落とした後の地形を返す
     return landscape
 
-# 入力を受け取る
-H, W, N = map(int, input().split())
-particles = []
-for _ in range(N):
-    x, y = map(int, input().split())
-    particles.append((x - 1, y - 1))  # 座標を0-indexedに変換
 
-# 地形をシミュレーションして結果を出力
+# 入力を受け取る
+# H：マップの縦幅
+# W：マップの横幅
+# N：落とす粒子の数
+H, W, N = map(int, input().split())
+
+
+# 粒子を落とす位置を保存するリスト
+particles = []
+
+# 粒子の数だけ座標を読み込む
+for _ in range(N):
+
+    # 粒子を落とすx座標とy座標を受け取る
+    x, y = map(int, input().split())
+
+    # 入力された座標は1から始まるため、
+    # Pythonのリストで使用する0から始まる座標に変換する
+    particles.append((x - 1, y - 1))
+
+
+# 地形のシミュレーションを実行する
 result = simulate_landscape(H, W, N, particles)
+
+
+# シミュレーション結果を1行ずつ出力する
 for row in result:
+
+    # 数値を文字列に変換し、空白区切りで出力する
     print(" ".join(map(str, row)))
+
 '''
+1. 地形を初期化する
+   H行W列の二次元リストを作り、すべての高さを0にする。
+2. 粒子を落とす位置を読み込む
+   粒子の落下位置をリストに保存する。
+3. 隣接地点を調べる
+   北、東、南、西の順番で、現在地より低い地点を探す。
+4. 粒子を移動させる
+   低い地点があれば移動し、再び隣接地点を調べる。移動先がなくなれば固定する。
+5. 完成した地形を出力する   
+   二次元リストの高さを行ごとに表示する。
+
 simulate_landscape 関数は、地形をシミュレーションし、最終的な地形を表す二次元リスト landscape を作成します。初期状態では全ての要素が 0 で初期化されます。
 is_valid_position 関数は、指定された座標がマップ内に存在するかどうかを判定します。x が 0 以上 W 未満であり、y が 0 以上 H 未満であれば有効な座標と判定します。
 get_lowest_neighbor 関数は、指定された座標 (x, y) の隣接地点のうち、最も低い高さを持つ地点を求めます。まず、(x, y) の高さを lowest_height として初期化し、(x, y) 自体を lowest_position に設定します。その後、順番に北、東、南、西の順で隣接地点をチェックし、最も低い高さを持つ地点が見つかれば lowest_height と lowest_position を更新します。
