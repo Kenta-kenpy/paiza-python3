@@ -4181,6 +4181,17 @@ total_weight が M kg 以下であれば、closest_weight を更新します。
 can_partition 関数では、動的計画法を用いて、与えられた部分集合が特定の重さに分割可能かどうかを確認します。
 '''
 
+入力例3：境界値
+5 20
+9
+7
+6
+4
+8
+
+出力例3
+0
+
 # B072 反転スイッチ
 # utf-8
 def toggle_screen(screen_size, pattern_size, pattern, num_switches, switches):
