@@ -3669,80 +3669,120 @@ print(ans)
 
 # B066 色のパズル
 # utf-8
-import itertools
-import copy
 
-X, N, M = list(map(int, input().split()))
-c, cc = [], []
-p = [[] for i in range(X)]
+# ピースを時計回りに90度回転させる関数
+def rotate(piece):
+    M = len(piece)
 
-# パズルの状態とピースの情報を入力
-for i in range(N):
-    c.append(list(input()))
+    # 回転後のピースを作成する
+    rotated = [[''] * M for _ in range(M)]
 
-for i in range(X):
-    for j in range(M):
-        p[i].append(list(input()))
-    p[i] = sum(p[i], [])
+    # 時計回りに90度回転する
+    for h in range(M):
+        for w in range(M):
+            rotated[w][M - 1 - h] = piece[h][w]
 
-# パズルのピースの配置を整形
-nm = N // M  # パズルの一辺がピース何個分か
-for i in range(nm ** 2):
-    ccc = []
-    for j in range(M):
-        ccc.append(c[i // nm * M + j][i % nm * M:i % nm * M + M])
-    cc.append(ccc)
+    return rotated
 
-pp = [[] for i in range(X)]
-for i in range(X):
-    for j in range(M):
-        pp[i].append(p[i][j * M:j * M + M])
 
-# 各ピースをチェック
-for i in range(X):
-    flag = False
-    # ピースと完成図の合うものを探す
-    for j in range(nm ** 2):
-        if pp[i] == cc[j]:
-            print(j // nm * M + 1, j % nm * M + 1, 0)  # 回転なしで合致した場合
-            flag = True
-            break
-    # もし見つかったら、次のピースに移る
-    if flag:
-        continue
-    # ピースの回転
-    ppp = [[' ' for i in range(M)] for j in range(M)]
-    p4 = pp[i]
-    # ピースを最大3回転させる
-    for n in range(3):
-        for k in range(M):
-            for m in range(M):
-                ppp[m][M - 1 - k] = p4[k][m]
-        # ピースを回転させた後、合うものを探している。
-        for j in range(nm ** 2):
-            if ppp == cc[j]:
-                print(j // nm * M + 1, j % nm * M + 1, n + 1)  # 回転後に合致した場合
-                flag = True
+# ピースの個数、完成形の大きさ、ピースの大きさ
+X, N, M = map(int, input().split())
+
+# 完成形を読み込む
+target = []
+
+for _ in range(N):
+    target.append(list(input()))
+
+# ピースを読み込む
+pieces = []
+
+for _ in range(X):
+    piece = []
+
+    for _ in range(M):
+        piece.append(list(input()))
+
+    pieces.append(piece)
+
+
+# 完成形をM×Mのブロックに分割する
+blocks = []
+
+# 一辺に並ぶピースの個数
+num = N // M
+
+for h in range(num):
+    for w in range(num):
+
+        block = []
+
+        # ブロックの行を取り出す
+        for i in range(M):
+            row = target[h * M + i][w * M:w * M + M]
+            block.append(row)
+
+        blocks.append((h * M + 1, w * M + 1, block))
+
+
+# 各ピースの配置場所を調べる
+for piece in pieces:
+
+    # 最初は配置場所が見つかっていない
+    found = False
+
+    # 回転回数が少ない順に調べる
+    for r in range(4):
+
+        # 完成形の各ブロックと比較する
+        for h, w, block in blocks:
+
+            if piece == block:
+
+                # 配置場所と回転回数を出力する
+                print(h, w, r)
+                found = True
                 break
-        if flag:
+
+        # 見つかったら回転の探索を終了する
+        if found:
             break
-        p4 = copy.deepcopy(ppp)
-    if not flag:
-        print(-1)  # 合致するピースが見つからなかった場合
+
+        # 時計回りに90度回転する
+        piece = rotate(piece)
+
+    # どのブロックにも合わなかった場合
+    if found == False:
+        print(-1)
 '''
-このプログラムは、与えられたピースとパズルの状態から、パズルのピースを組み合わせて完成形を作り出すための解法を提供します。
-最初に、itertoolsモジュールとcopyモジュールをインポートします。これらのモジュールは、組み合わせの生成とオブジェクトのコピーを行うために使用されます。
-ピースの個数を表す整数X、パズルの大きさを表す整数N、ピースの大きさを表す整数Mを入力します。
-パズルの状態を表すリストcとピースの情報を格納するリストpを初期化します。
-パズルの状態を入力し、リストcに格納します。
-各ピースの情報を入力し、リストpに格納します。また、ピースを1次元のリストに変換しています。
-パズルのピースの配置を整形し、リストccに格納します。これにより、パズルの一辺がMマスのピース何個分かを正確に表現することができます。
-ピースの情報を整形し、リストppに格納します。これにより、各ピースをM x Mの2次元リストとして表現することができます。
-各ピースを順番にチェックします。
-ピースと完成図の合致を探し、見つかった場合はその位置と回転回数を出力します。合致するピースが見つかった場合、flagフラグを立ててループを抜けます。
-もし合致するピースが見つからなかった場合、ピースを最大3回転させながら再度合致を探します。
-合致するピースが見つかった場合は、その位置と回転回数を出力し、flagフラグを立ててループを抜けます。
-もし合致するピースが見つからなかった場合、-1を出力します。
+まず、完成形の天気図ならぬパズル図を、ピースと同じ大きさの M × M のブロックに分割します。
+
+次に、入力された各ピースについて、完成形のブロックと模様が一致するか調べます。
+
+ピースは回転できるため、次の順番で比較します。
+1. 回転なし
+2. 時計回りに90度回転
+3. 時計回りに180度回転
+4. 時計回りに270度回転
+一致するブロックが見つかったら、そのブロックの左上の座標と回転回数を出力します。
+
+回転回数の少ない順番で調べているため、複数の回転方法で一致する場合も最小の回転回数になります。
+
+4回すべて調べても一致しなかった場合は -1 を出力します。
+
+回転処理の仕組み
+rotated[w][M - 1 - h] = piece[h][w]
+
+元のピースのマスを、新しいピースのどこに配置するかを計算しています。
+
+例えば、次の2×2のピースがあった場合、
+Y B
+B B
+
+時計回りに90度回転すると、
+B Y
+B B
+となります。
 '''
 
 # B067 タスクの管理
