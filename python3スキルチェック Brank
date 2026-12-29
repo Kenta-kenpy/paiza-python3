@@ -4709,134 +4709,118 @@ print(max(result1, result2))
 
 # B080 みんなでスゴロク
 # utf-8
-class Player:
-    c_award = 3
-    goal_pos = 0
-    
-    def __init__(self, sugoroku, position=0, coin=0, award=0):
-        """
-        プレイヤーの初期化を行うメソッド
-        
-        Parameters:
-            sugoroku (list): スゴロクの道の情報を格納したリスト
-            position (int): プレイヤーの初期位置 (デフォルトは0)
-            coin (int): プレイヤーの初期コイン数 (デフォルトは0)
-            award (int): プレイヤーの初期受賞コイン数 (デフォルトは0)
-        """
-        self.sugoroku = sugoroku
-        self.position = position
-        self.coin = coin
-        self.award = award
-        Player.goal_pos = len(sugoroku) - 1
-    
-    def move(self, roll):
-        """
-        プレイヤーをサイコロの目の分だけ進めるメソッド
-        
-        Parameters:
-            roll (int): サイコロの目の数
-        """
-        pos = max(min(self.position + roll, Player.goal_pos), 0)
-        self.set_award(pos)
-        self.position = pos
-    
-    def set_award(self, pos):
-        """
-        ゴールに到達した場合に受賞コインを設定するメソッド
-        
-        Parameters:
-            pos (int): 現在の位置
-        """
-        if pos == Player.goal_pos and self.award == 0:
-            self.award = Player.c_award
-            Player.c_award = max(Player.c_award-1, 0)
-    
-    def get_award(self, roll):
-        """
-        受賞コインを得るメソッド
-        
-        Parameters:
-            roll (int): サイコロの目の数
-        """
-        self.coin += self.award * roll
-    
-    def get_coin(self, amount):
-        """
-        コインを増減させるメソッド
-        
-        Parameters:
-            amount (int): 増減するコインの数
-        """
-        self.coin = max(self.coin + amount, 0)
-
-
-class Square:
-    def __init__(self, extend=0, coin=0):
-        """
-        スゴロクのマスの情報を初期化するメソッド
-        
-        Parameters:
-            extend (int): マスの進む数
-            coin (int): マスで得られるコイン数
-        """
-        self.extend = extend
-        self.coin = coin
-
-
-class Sugoroku:
-    def __init__(self, road):
-        """
-        スゴロクの道を初期化するクラス
-        
-        Parameters:
-            road (list): マスの情報を格納したリスト
-        """
-        self.road = road
-        self.start = 0
-        self.goal = len(road)
-
-
-# 入力を受け取る
+# 入力
 N, M, K = map(int, input().split())
-'''
-スゴロクのマスの数を表す整数 N, プレイヤーの人数を表す M と各プレイヤーがサイコロを振る回数を表す整数 K
-'''
 
-road_map = [Square()]  # start
-for _ in range(N-2):
-    extend, coin = map(int, input().split())
-    road_map.append(Square(extend, coin))
-road_map.append(Square())  # goal
+# 各マスの移動効果とコイン効果
+move_effect = [0] * N
+coin_effect = [0] * N
 
-player = [Player(road_map) for _ in range(M)]
+for i in range(1, N - 1):
+    move_effect[i], coin_effect[i] = map(int, input().split())
 
-for _ in range(K):
-    roll = list(map(int, input().split()))
+# プレイヤーの初期状態
+position = [0] * M       # 現在位置
+coins = [0] * M          # 所持コイン
+bonus = [0] * M          # ゴール順位によるボーナス倍率
+reached = [False] * M    # ゴールしたかどうか
+
+goal = N - 1
+goal_count = 0           # ゴールした人数
+
+
+# Kターン繰り返す
+for turn in range(K):
+
+    # プレイヤー1番から順番に処理
+    dice = list(map(int, input().split()))
+
     for i in range(M):
-        p, r = player[i], roll[i]
-        p.get_award(r)
-        p.move(r)  # ダイスの目分進む
-        s = road_map[p.position]
-        p.get_coin(s.coin)
-        p.move(s.extend)
 
-get_coin = [p.coin for p in player]
-max_coin = max(get_coin)
-winner = get_coin.index(max_coin) + 1
-print(winner, max_coin)
+        roll = dice[i]
+
+        # ① 前回までに獲得したボーナスを加算
+        coins[i] += roll * bonus[i]
+
+        # ② サイコロの目だけ進む
+        position[i] += roll
+
+        # ゴールを超えた場合はゴールに止まる
+        if position[i] > goal:
+            position[i] = goal
+
+        # ③ 止まったマスの効果を適用
+        if position[i] != goal:
+
+            # コインを増減させる
+            coins[i] += coin_effect[position[i]]
+
+            # コインが0未満にならないようにする
+            if coins[i] < 0:
+                coins[i] = 0
+
+            # 移動効果を適用する
+            position[i] += move_effect[position[i]]
+
+            # スタートより前には進めない
+            if position[i] < 0:
+                position[i] = 0
+
+            # ゴールより先には進めない
+            if position[i] > goal:
+                position[i] = goal
+
+        # ④ 初めてゴールした場合、順位を決める
+        if position[i] == goal and reached[i] == False:
+
+            goal_count += 1
+            reached[i] = True
+
+            # 1位は3、2位は2、3位は1、それ以降は0
+            bonus[i] = 4 - goal_count
+
+            if bonus[i] < 0:
+                bonus[i] = 0
+
+
+# ⑤ 最もコインが多いプレイヤーを探す
+winner = 0
+
+for i in range(1, M):
+    if coins[i] > coins[winner]:
+        winner = i
+
+# プレイヤー番号とコイン数を出力
+print(winner + 1, coins[winner])
 '''
-与えられたスゴロクの道の情報とプレイヤーの行動に基づいて、最終的な勝者の番号とコインの枚数を求めるプログラムです。
-まず、Player クラスはプレイヤーの情報を管理するためのクラスです。インスタンス変数として、スゴロクの道の情報 sugoroku、現在の位置 position、所持しているコインの枚数 coin、受賞コインの枚数 award を持ちます。Player クラスの goal_pos は全プレイヤーで共有するゴールの位置を表しています。
-Player クラスの move メソッドは、与えられたサイコロの目の数に基づいてプレイヤーを移動します。現在の位置にサイコロの目の数を加えて新しい位置を計算し、ゴールを超える場合はゴールの位置に修正します。また、位置に応じて受賞コインを設定するための set_award メソッドもあります。
-Player クラスの get_award メソッドは、与えられたサイコロの目の数に基づいて受賞コインを獲得します。受賞コインの数にサイコロの目の数を掛けて現在のコインに加えます。
-Player クラスの get_coin メソッドは、与えられたコインの数を現在のコインに加えます。ただし、コインが負の値にならないように注意しています。
-次に、Square クラスはスゴロクのマスの情報を管理するためのクラスです。インスタンス変数として、進むマスの数 extend と獲得できるコインの枚数 coin を持ちます。
-Sugoroku クラスはスゴロクの道全体を管理するためのクラスです。インスタンス変数として、道の情報を格納したリスト road、スタートの位置 start、ゴールの位置 goal を持ちます。
-プログラムの実行部分では、まず入力からスゴロクのマスの数を表す整数 N、プレイヤーの人数を表す整数 M、各プレイヤーがサイコロを振る回数を表す整数 K を受け取ります。
-次に、スゴロクの道の情報を入力として受け取り、Square オブジェクトを生成し、リスト road_map に格納します。スタートとゴールのマスも含めて生成します。
-その後、プレイヤーの人数分だけ Player オブジェクトを生成し、リスト player に格納します。
-最後に、サイコロの目の数を受け取りながら、各プレイヤーの行動を順番に実行します。受賞コインの獲得、移動、マス効果によるコインの獲得などが行われます。
-全ての行動が終了した後、各プレイヤーの現在のコイン数を取得し、最もコイン数の多いプレイヤーを勝者として選びます。その勝者の番号とコイン数を出力します。
+① 最初に情報を準備する
+プレイヤーごとに、次の情報をリストで管理します。
+- position：現在いるマス
+- coins：持っているコイン
+- bonus：ゴール順位によるボーナス倍率
+- reached：ゴール済みかどうか
+② サイコロを振る
+プレイヤー1番から順番にサイコロを振り、出た目だけ進みます。
+
+ゴールを通り越す場合は、ゴールで止まります。
+③ 止まったマスの効果を適用する
+サイコロで止まったマスについて、コインの増減と移動効果を適用します。
+
+ただし、移動効果によって別のマスに移動しても、そのマスの効果は適用しません。
+
+また、コインは0枚より少なくならないようにします。
+④ ゴール順位を決める
+初めてゴールしたプレイヤーに、順位に応じたボーナス倍率を設定します。
+ゴール順位	ボーナス倍率
+1位	3
+2位	2
+3位	1
+4位以下	0
+ボーナスは次のターンから適用されます。
+⑤ 優勝者を決める
+最後に全員のコイン数を比較します。
+
+最も多い人を優勝者とし、同じ枚数の場合は番号が小さい人を優先します。
 '''
 --------------------------------------------- B081　※欠番 ◆
 # B081 花壇のロープ
