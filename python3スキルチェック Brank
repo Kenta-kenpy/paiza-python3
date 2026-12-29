@@ -4924,65 +4924,86 @@ print(answer)
 
 # B083 宝の地図
 # utf-8
-N = int(input())  # 線分の本数を取得
-s = []  # 線分の情報を格納するリスト
-yoko = []  # 横方向の線分を格納するリスト
-tate = []  # 縦方向の線分を格納するリスト
-ans = float('inf')  # 面積の最小値を初期化
+# 線分の本数を入力
+N = int(input())
+
+# 横線と縦線を保存するリスト
+horizontal = []
+vertical = []
 
 # 線分の情報を入力
-for _ in range(N):
+for i in range(N):
     a, b, c, d = map(int, input().split())
-    s.append([a, b, c, d])
 
-# 横方向と縦方向に線分を分類
-for senn in s:
-    if senn[1] == senn[3]:
-        yoko.append(senn)
+    # 横線の場合
+    if b == d:
+        horizontal.append([a, b, c])
+
+    # 縦線の場合
     else:
-        tate.append(senn)
+        vertical.append([a, b, d])
 
-# 最小面積の長方形を探索
-for i in range(len(yoko) - 1):
-    tate_temp = []  # 縦方向の線分の一時的な格納リスト
-    for tate_seg in tate:
-        if yoko[i][0] <= tate_seg[0] <= yoko[i][2] and tate_seg[1] <= yoko[i][1] <= tate_seg[3]:
-            tate_temp.append(tate_seg)
 
-    if len(tate_temp) < 2:
-        continue
+# 最小面積を記録する
+answer = float('inf')
 
-    for j in range(len(yoko)):
-        if j == i:
+
+# 横線を2本選ぶ
+for i in range(len(horizontal)):
+    for j in range(i + 1, len(horizontal)):
+
+        # 横線の高さ
+        y1 = horizontal[i][1]
+        y2 = horizontal[j][1]
+
+        # 同じ高さなら長方形にならない
+        if y1 == y2:
             continue
 
-        for k in range(len(tate_temp) - 1):
-            if yoko[j][0] <= tate_temp[k][0] <= yoko[j][2] and tate_temp[k][1] <= yoko[j][1] <= tate_temp[k][3]:
-                for l in range(len(tate_temp)):
-                    if l == k:
-                        continue
+        # 長方形の上下の位置
+        top = min(y1, y2)
+        bottom = max(y1, y2)
 
-                    if yoko[j][0] <= tate_temp[l][0] <= yoko[j][2] and tate_temp[l][1] <= yoko[j][1] <= tate_temp[l][3]:
-                        a = max(tate_temp[l][0], tate_temp[k][0]) - min(tate_temp[l][0], tate_temp[k][0])
-                        b = max(yoko[j][1], yoko[i][1]) - min(yoko[j][1], yoko[i][1])
-                        area = a * b
+        # 縦線を2本選ぶ
+        for k in range(len(vertical)):
+            for l in range(k + 1, len(vertical)):
 
-                        if area < ans:
-                            ans = area
+                # 縦線の左右の位置
+                x1 = vertical[k][0]
+                x2 = vertical[l][0]
 
-print(ans)  # 最小面積を出力
+                # 同じ位置なら長方形にならない
+                if x1 == x2:
+                    continue
+
+                left = min(x1, x2)
+                right = max(x1, x2)
+
+                # 2本の横線が左右の端まで届いているか確認
+                if horizontal[i][0] <= left and horizontal[i][2] >= right:
+                    if horizontal[j][0] <= left and horizontal[j][2] >= right:
+
+                        # 2本の縦線が上下の端まで届いているか確認
+                        if vertical[k][1] <= top and vertical[k][2] >= bottom:
+                            if vertical[l][1] <= top and vertical[l][2] >= bottom:
+
+                                # 長方形の面積を計算
+                                width = right - left
+                                height = bottom - top
+                                area = width * height
+
+                                # 最小面積を更新
+                                if area < answer:
+                                    answer = area
+
+# 結果を出力
+print(answer)
 '''
-最初に、線分の本数を表す整数Nを入力します。
-次に、N個の線分の情報を入力します。各線分は4つの整数a, b, c, dで表されます。これらの整数は線分の両端点の座標を表し、(a, b)と(c, d)が線分の端点です。
-入力された線分を横方向の線分と縦方向の線分に分類します。線分のy座標が同じ場合は横方向の線分とし、それ以外の場合は縦方向の線分とします。
-面積の最小値を表す変数ansを無限大で初期化します。
-横方向の線分と縦方向の線分を組み合わせて長方形を作り、最小の面積を求めます。
-横方向の線分を順番に取り出し、それに対応する縦方向の線分を探します。
-縦方向の線分は、横方向の線分の範囲内にあり、かつy座標も範囲内にある必要があります。
-縦方向の線分が2本以上存在する場合、他の横方向の線分との組み合わせも考えます。
-3つの線分で作られる長方形の面積を計算し、最小の面積であればansを更新します。
-最終的に求められた最小面積を出力します。
-与えられた線分を組み合わせて長方形を作り、その中で面積が最小となる長方形を見つけるアルゴリズムを実装しています。
+1. 横向きの線分と縦向きの線分に分ける。
+2. 横線を2本選ぶ。
+3. 縦線を2本選ぶ。
+4. その4本で長方形が作れるか確認する。
+5. 作れる場合は面積を計算し、最小値を記録する。
 '''
 
 # B084 オススメのお店
