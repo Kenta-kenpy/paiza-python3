@@ -4880,7 +4880,6 @@ def calculate_longest_continuous_days(schedule, M):
 
     return max(ansArr)
 
-
 def edit_arr(schedule, M, w_M, index):
     # スケジュール内の「出勤」日のインデックスを見つける
     workDays = [i for i, day in enumerate(schedule) if day == "work"]
@@ -4892,7 +4891,6 @@ def edit_arr(schedule, M, w_M, index):
 
     index += 1
     return schedule, index
-
 
 def count_arr(editArr):
     ans = 0
@@ -4910,7 +4908,6 @@ def count_arr(editArr):
             count = 0
 
     return ans
-
 
 N, M = map(int, input().split())
 schedule = []
