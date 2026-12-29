@@ -4825,59 +4825,52 @@ print(winner + 1, coins[winner])
 --------------------------------------------- B081　※欠番 ◆
 # B081 花壇のロープ
 # utf-8
-def count_ropes(H, W, field):
-    """
-    花壇を過不足なく囲うために必要なロープの本数を数える関数
-
-    Args:
-        H (int): 地図の縦幅
-        W (int): 地図の横幅
-        field (List[List[str]]): 地図の情報を格納した2次元リスト
-
-    Returns:
-        int: ロープの本数
-    """
-    total_ropes = 0
-
-    for i in range(H):
-        for j in range(W):
-            if field[i][j] == '#':
-                if i == 0 or field[i - 1][j] == '.':
-                    total_ropes += 1
-                if i == H - 1 or field[i + 1][j] == '.':
-                    total_ropes += 1
-                if j == 0 or field[i][j - 1] == '.':
-                    total_ropes += 1
-                if j == W - 1 or field[i][j + 1] == '.':
-                    total_ropes += 1
-
-    return total_ropes
-
-# 入力の読み込み
+# 地図の大きさを入力
 H, W = map(int, input().split())
 
-# 地図の初期化
+# 地図を入力
 field = []
-for _ in range(H):
-    row = input()
-    field.append(row)
 
-# ロープの本数を数える
-ropes = count_ropes(H, W, field)
+for i in range(H):
+    field.append(input())
+
+# ロープの本数
+count = 0
+
+# 地図を上から順番に調べる
+for i in range(H):
+
+    # 左から順番に調べる
+    for j in range(W):
+
+        # 花壇ではない場合は何もしない
+        if field[i][j] == ".":
+            continue
+
+        # 上側を調べる
+        if i == 0 or field[i - 1][j] == ".":
+            count += 1
+
+        # 下側を調べる
+        if i == H - 1 or field[i + 1][j] == ".":
+            count += 1
+
+        # 左側を調べる
+        if j == 0 or field[i][j - 1] == ".":
+            count += 1
+
+        # 右側を調べる
+        if j == W - 1 or field[i][j + 1] == ".":
+            count += 1
 
 # 結果を出力
-print(ropes)
+print(count)
 '''
-まず count_ropes 関数が定義されています。この関数は、花壇を過不足なく囲うために必要なロープの本数を数えるために使用されます。
-count_ropes 関数は、以下の引数を受け取ります：
-
-H：地図の縦幅を表す整数
-W：地図の横幅を表す整数
-field：地図の情報を格納した2次元リスト
-関数内部では、2重のループを使用して地図を走査します。各地点の文字が花壇を表す # であれば、その周囲をチェックします。
-花壇の上側が存在しない場合や、上側が花壇ではない場合、現在の地点にロープが必要です。同様に、下側、左側、右側についても同様のチェックを行い、ロープの本数を適切にカウントします。
-全ての地点をチェックし終えた後、合計のロープの本数を返します。
-プログラムの残りの部分では、入力を受け取り、地図の情報を適切なデータ構造で格納します。そして、count_ropes 関数を呼び出し、結果を出力します。
+まず、地図の縦幅と横幅を入力し、続けて花壇とその他の場所を表す地図を読み込みます。
+次に、二重の for 文を使って、地図を左上から順番に調べます。
+調べている場所が花壇（#）だった場合、そのマスの上下左右を確認します。
+上下左右のいずれかが地図の外側、または花壇ではない場所（.）だった場合、その辺にはロープが必要なので、ロープの本数を1本増やします。
+これをすべてのマスについて繰り返し、最後に数えたロープの合計本数を出力します。
 '''
 
 # B082 休暇の取り方
