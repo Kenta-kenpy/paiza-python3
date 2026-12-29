@@ -4592,48 +4592,65 @@ M回のループで、順番に人がカウンターに並びます。
 
 # B078 動画視聴スケジュール
 # utf-8
+
+# 動画の最大視聴本数を計算する関数
 def count_maximum_videos(N, videos):
-    # 動画を終了時間でソート
-    videos.sort(key=lambda x: x[0] + x[1])
 
-    count = 1  # 視聴できる動画の数を初期化
-    end_time = videos[0][0] + videos[0][1]  # 最初の動画の終了時間
+    # 終了時間が早い順に並べる
+    # 終了時間が同じ場合は開始時間が遅い順にする
+    videos.sort(key=lambda x: (x[0] + x[1], -x[0]))
 
-    for i in range(1, N):
-        start_time, duration = videos[i]
+    # 視聴できる動画の数
+    count = 0
 
-        # 前の動画の終了時間と次の動画の開始時間が被らない場合、視聴できる動画の数を増やす
-        if end_time < start_time:
+    # 最後に視聴した動画の終了時間
+    end_time = 0
+
+    # すべての動画を順番に調べる
+    for i in range(N):
+
+        # 現在の動画の開始時間
+        start_time = videos[i][0]
+
+        # 現在の動画の長さ
+        duration = videos[i][1]
+
+        # 前の動画が終わった後に始まる場合
+        if count == 0 or end_time < start_time:
+
+            # この動画を視聴する
             count += 1
+
+            # 終了時間を更新する
             end_time = start_time + duration
 
+    # 最大視聴本数を返す
     return count
 
-# 入力を受け取る
+
+# 動画の数を読み込む
 N = int(input())
+
+# 動画の開始時間と長さを保存する
 videos = []
-for _ in range(N):
+
+# N本の動画情報を読み込む
+for i in range(N):
+
     start_time, duration = map(int, input().split())
+
     videos.append((start_time, duration))
 
-# 最大の動画数を求める
+# 最大視聴本数を計算する
 result = count_maximum_videos(N, videos)
 
-# 結果を出力
+# 結果を出力する
 print(result)
 '''
-このコードは、与えられた動画の情報を使って最大の視聴可能な動画数を計算するための関数 count_maximum_videos と、それを呼び出して結果を出力する部分から構成されています。
-まず、関数 count_maximum_videos 内では以下の手順で最大の動画数を計算しています：
-videos リストを動画の終了時間でソートします。これにより、視聴中の動画と次の動画との間に被りがないようになります。
-count 変数を 1 で初期化し、最初の動画は必ず視聴できるとします。
-end_time 変数には最初の動画の終了時間を格納します。これにより、次の動画の開始時間と比較することで、動画の被りがないかどうかを判定します。
-for ループを使用して、2 番目の動画から最後の動画までの間で処理を行います。各動画に対して以下の処理を行います：
-start_time 変数には現在の動画の開始時間を格納します。
-duration 変数には現在の動画の長さを格納します。
-end_time と start_time を比較して、動画の被りがないかどうかを判定します。もし被りがない場合、count をインクリメントし、end_time を次の動画の終了時間に更新します。
-ループが終了した時点で、count の値が最大の視聴可能な動画数となります。
-その後、与えられた入力を受け取り、動画の数 N と各動画の開始時間と長さを格納したリスト videos を作成します。
-最後に、関数 count_maximum_videos を呼び出して最大の動画数を計算し、結果を出力します。
+1. 動画の終了時間は 開始時間 + 長さ で求める。
+2. 終了時間の早い順にソートする。
+3. 次の動画の開始時間が、前の動画の終了時間より大きければ視聴する。
+4. 終了時間が同じ場合は、開始時間が遅い動画を優先すると安全。
 '''
 
 # B079 相性チェック
