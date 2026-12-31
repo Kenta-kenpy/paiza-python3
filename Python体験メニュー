@@ -482,19 +482,95 @@ print(A % B)
 
 <Python体験メニュー5>
 出力1
+# 文字列 "January" を出力してください
+
+print("January")
+
 出力2
+# 文字列 "Feburary" を出力するようにコードを修正してください。
+
+print("February")
+
 出力3
+# 文字列 "December" を出力してください。
+
+print("December")
+
 文字列リテラル1
+# 文字列 "First" を出力してください。
+
+print("First")
+
 文字列リテラル2
+# 文字列 "January First" を出力してください。
+
+print("January First")
+
 コメントアウト1
+# "Second" を出力する行をコメントアウトしてください。
+
+print("First")
+# print("Second")
+print("Third")
+
 コメントアウト2
+# "Third" 以外を出力する行をすべてコメントアウトしてください。
+
+# print("First")
+# print("Second")
+print("Third")
+
 文字列1
+# 文字列 "2026", "0101" を連結した値を出力してください
+
+print("2026" + "0101")
+
 変数1
+# 変数 S に文字列 "ABCD" を代入してください。
+
+S = "ABCD"
+
+print(S)
+
 変数2
+# 変数 T に S と文字列 DEF を連結した値を代入してください。
+
+S = "ABC"
+T = S + "DEF"
+
+print(T)
+
 標準入力1
+# 標準入力から 1 行の文字列が与えられるので、与えられた文字列を出力してください。
+
+S = input()
+
+print(S)
+
 標準入力2
+# 標準入力から 2 行にわたって文字列が与えられるので、与えられた順に 2 行の文字列をそれぞれ出力してください。
+
+S_1 = input()
+S_2 = input()
+
+print(S_1)
+print(S_2)
+
 入力データの利用1
+# 与えられた 2 つの文字列を連結して出力してください。
+
+S = input()
+T = input()
+
+print(S + T)
+
 フルネーム
+A = input()
+B = input()
+
+fullname = "paiza=" + A + "=" + B 
+
+print(fullname)
 
 <Python体験メニュー6>
 出力1
