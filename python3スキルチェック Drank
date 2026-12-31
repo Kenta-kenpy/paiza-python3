@@ -3493,7 +3493,14 @@ a = int(input())
 
 print(n*a)
 
-# D416
+# D416 除夜の鐘
+# utf-8
+n = int(input())
+if n <= 108:
+    print("Yes")
+else:
+    print("No")
+
 # D417
 # D418
 # D419
