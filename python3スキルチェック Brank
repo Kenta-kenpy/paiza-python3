@@ -5972,84 +5972,106 @@ queries リストには、計算したいクエリの時刻が含まれます。
 # B101 ◆
 # B102 膨張と収縮
 # utf-8
-def expand_shrink(DataArr, operation):
-    H = len(DataArr)
-    W = len(DataArr[0])
-    
-    def changePix(color, newDataArr, i, j):
-        if i == 0:
-            if j == 0:  # 左上隅
-                newDataArr[i][j + 1] = color
-                newDataArr[i + 1][j] = color
-            elif j == W - 1:  # 右上隅
-                newDataArr[i][j - 1] = color
-                newDataArr[i + 1][j] = color
-            else:  # １行目
-                newDataArr[i][j - 1] = color
-                newDataArr[i][j + 1] = color
-                newDataArr[i + 1][j] = color
-        elif i == H - 1:
-            if j == 0:  # 左下隅
-                newDataArr[i - 1][j] = color
-                newDataArr[i][j + 1] = color
-            elif j == W - 1:  # 右下隅
-                newDataArr[i - 1][j] = color
-                newDataArr[i][j - 1] = color
-            else:  # 最終行
-                newDataArr[i][j - 1] = color
-                newDataArr[i - 1][j] = color
-                newDataArr[i][j + 1] = color
-        else:
-            if j == 0:  # 左中隅
-                newDataArr[i - 1][j] = color
-                newDataArr[i][j + 1] = color
-                newDataArr[i + 1][j] = color
-            elif j == W - 1:  # 右中隅
-                newDataArr[i - 1][j] = color
-                newDataArr[i][j - 1] = color
-                newDataArr[i + 1][j] = color
-            else:  # 中行
-                newDataArr[i - 1][j] = color
-                newDataArr[i][j + 1] = color
-                newDataArr[i + 1][j] = color
-                newDataArr[i][j - 1] = color
-
-    newDataArr = [row[:] for row in DataArr]
-    for ope in operation:
-        color = "#" if ope == "D" else "."
-        for i in range(H):
-            for j in range(W):
-                if DataArr[i][j] == color:
-                    changePix(color, newDataArr, i, j)
-        DataArr = [row[:] for row in newDataArr]
-    
-    return DataArr
-
-
-# 列毎の配列(DataArr),"operation"を配列化(opeArr)
+# 画像の大きさと処理回数を入力
 H, W, N = map(int, input().split())
 
-DataArr = []
-for _ in range(H):
-    row = list(input().strip())
-    DataArr.append(row)
+# 画像を入力
+image = []
 
-opeArr = list(input().strip())
+for i in range(H):
+    image.append(list(input()))
 
-# (2) operationを引数に膨張/縮小結果のDataArrを返す関数を実行
-result = expand_shrink(DataArr, opeArr)
+# 処理内容を入力
+operations = input()
 
-# (4) DataArrを画面に表示
-for row in result:
+# 上下左右の移動方向
+directions = [
+    (-1, 0),  # 上
+    (1, 0),   # 下
+    (0, -1),  # 左
+    (0, 1)    # 右
+]
+
+# 指定された回数だけ画像処理を繰り返す
+for operation in operations:
+
+    # 処理後の画像を用意
+    new_image = []
+
+    for i in range(H):
+
+        new_row = []
+
+        for j in range(W):
+
+            # 周囲に黒と白があるか調べる
+            black = False
+            white = False
+
+            # 自分自身の色も確認する
+            if image[i][j] == "#":
+                black = True
+            else:
+                white = True
+
+            # 上下左右を調べる
+            for dx, dy in directions:
+
+                x = i + dx
+                y = j + dy
+
+                # 画像の外側なら調べない
+                if x < 0 or x >= H:
+                    continue
+
+                if y < 0 or y >= W:
+                    continue
+
+                # 周囲に黒があるか確認
+                if image[x][y] == "#":
+                    black = True
+
+                # 周囲に白があるか確認
+                if image[x][y] == ".":
+                    white = True
+
+            # 膨張の場合
+            if operation == "D":
+
+                if black:
+                    new_row.append("#")
+                else:
+                    new_row.append(".")
+
+            # 収縮の場合
+            else:
+
+                if white:
+                    new_row.append(".")
+                else:
+                    new_row.append("#")
+
+        new_image.append(new_row)
+
+    # 処理後の画像に置き換える
+    image = new_image
+
+
+# 最終的な画像を出力
+for row in image:
     print("".join(row))
 '''
-このコードは、指定された解答方針に従って、与えられた配列DataArrと操作配列operationに対して膨張と縮小を行う関数expand_shrinkを定義しています。
-まず、DataArrの行数をH、列数をWとして取得します。また、changePixという内部関数を定義しています。この関数は、指定された色colorと位置(i, j)に基づいて、ピクセルの変更を行います。
-expand_shrink関数では、newDataArrという新しい配列を作成し、DataArrの初期値で初期化します。それぞれの操作opeについて、色colorを設定し、DataArrを走査して色が一致するピクセルの周囲のピクセルを変更します。その後、DataArrをnewDataArrの値で更新します。
-最終的に、操作が終了した結果のDataArrを返します。
-そして、主な処理部分では、入力値としてH、W、Nを取得します。次に、H行の配列データを入力し、opeArrに操作の配列を入力します。
-そして、expand_shrink関数にDataArrとopeArrを渡して膨張と縮小を行い、結果をresultに格納します。最後に、resultを表示します。
-このコードは、与えられた操作に従って配列を変更し、その結果を表示するものです。
+このプログラムは、画像に対して D（膨張）とE（収縮）の処理を順番に行うものです。
+1. 最初に画像を読み込みます。
+2. 操作文字列を1文字ずつ確認します。
+3. 画像の各マスについて、上下左右と自分自身の色を調べます。
+4. Dの場合、周囲に黒いマスが1つでもあれば、そのマスを黒にします。
+5. Eの場合、周囲に白いマスが1つでもあれば、そのマスを白にします。
+6. すべてのマスを調べ終えたら、新しい画像に置き換え、次の操作に進みます。
+7. 最後に完成した画像を出力します。
+ポイントは、1回の操作中は元の画像を参照し、変更結果は新しい画像に保存することです。
+
+これにより、先に変更したマスが後から調べるマスに影響することを防いでいます。
 '''
 
 # B103 ◆
