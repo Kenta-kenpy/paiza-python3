@@ -659,75 +659,397 @@ print(A[-1])
 
 <Python体験メニュー7>
 出力1
+# 文字列 "hello" を出力してください
+
+print("hello")
+
 出力2
+# 文字列 "hello" を出力してください
+
+print("hello")
+
 出力3
+# 文字列 "hello world" を出力してください
+
+print("hello world")
+
 文字列リテラル1
+# 閉じていないクォートを修正して文字列 "hello" を出力してください
+
+print("hello")
+
 文字列リテラル2
+# シングルクォートをダブルクォートに書き換えて文字列 "hello" を出力してください
+
+print("hello")
+
 コメントアウト1
+# print("bye") の行をコメントアウトして文字列 "hello" だけを出力してください
+
+print("hello")
+# print("bye")
+
 コメントアウト2
+# コメントアウトを外して文字列 "hello" を出力してください
+
+print("hello")
+
 変数1
+# b に変数 a を代入して文字列 "hello" を出力してください
+
+a = "hello"
+b = a
+print(b)
+
 変数2
+# c に a + b を代入して文字列 "hello world" を出力してください
+
+a = "hello"
+b = " world"
+c = a + b
+print(c)
+
 変数3
+# print の順番を入れ替えて "hello" と "world" をこの順に出力してください
+
+a = "world"
+b = "hello"
+print(b)
+print(a)
+
 変数4
+# len() の中に s を入れて文字列の長さを出力してください
+
+s = "hello"
+print(len(s))
+
 標準入力1
+# s を出力して入力された文字列を表示してください
+
+s = input()
+print(s)
+
 標準入力2
+# s1, s2 をこの順に出力して入力された2行の文字列を表示してください
+
+s1 = input()
+s2 = input()
+print(s1)
+print(s2)
+
 入力データの利用1
+# len() の中に s を入れて文字列の長さを出力してください
+
+s = input()
+print(len(s))
+
 文字数チェック
+s = input()
+print(len(s))
 
 <Python体験メニュー8>
 出力1
+# 文字列"Loop"を出力してください
+
+print("Loop")
+
 出力2
+# 文字列"Correct"を出力するようにコードを修正してください。
+
+print("Correct")
+
 出力3
+# 文字列 "Python" を出力してください。
+
+print("Python")
+
 文字列リテラル1
+# 文字列 "Paiza" を出力してください。
+
+print("Paiza")
+
 文字列リテラル2
+# 文字列 "Hello World" を出力してください。
+
+print("Hello World")
+
 コメントアウト1
+# "2月"を出力する行をコメントアウトしてください。
+
+print("1月")
+# print("2月")
+print("3月")
+
 コメントアウト2
+# # 1 行目に "1月"、2 行目に "3月"、3 行目に "5月" が出力されるように、不要な行をコメントアウトしてください。
+
+print("1月")
+# print("2月")
+print("3月")
+# print("4月")
+print("5月")
+# print("6月")
+
 変数1
+# 変数 a に 11 を代入してください。
+a = 11
+
+print(a)
+
 型変換1
+# 変数aの値を整数型に変換してください。
+
+a = int("20")
+
+print(a * 10)
+
 標準入力1
+# 標準入力から 1 つの整数が与えられるので、整数をそのまま出力してください。
+N = input()
+
+print(N)
+
 標準入力2
+# 出力の 1 行目に N、2 行目に S をそれぞれ出力してください。
+N = input()
+S = input()
+
+print(N)
+print(S)
+
 標準入力3
+# 標準入力から 1 つの整数が与えられるので、6を足して出力してください。
+N = int(input())
+
+print(N + 6)
+
 ループ1
+# 文字列"Loop"を5回出力してください
+
+for i in range(5):
+    print("Loop")
+
 ループ2
+# 文字列"Paiza"をN回出力してください
+N = int(input())
+
+for i in range(N):
+    print("Paiza")
+
 早口言葉
+# 文字列"Paiza"をN回出力してください
+N = int(input())
+S = input()
+
+for i in range(N):
+    print(S)
 
 <Python体験メニュー9>
 出力1
+# 文字列 "loop" を出力してください
+
+print("loop")
+
 出力2
+# 文字列 "world" を出力するようにコードを修正してください。
+
+print("world")
+
 出力3
+# 1 行目に文字列 "small" を、2 行目に "world" を出力してください。
+print("small")
+print("world")
+
 文字列リテラル1
+# 文字列 "Hello" を出力してください。
+
+print("Hello")
+
 文字列リテラル2
+# 文字列 "Happy Lucky" を出力してください。
+
+print("Happy Lucky")
+
 コメントアウト1
+# "b"を出力する行をコメントアウトしてください。
+
+print("a")
+# print("b")
+print("c")
+
 コメントアウト2
+# "Third" 以外を出力する行をすべてコメントアウトしてください。
+
+# print("First")
+# print("Second")
+print("Third")
+
 変数1
+# 変数 a に 0 を代入してください。
+
+a = 0
+print(a)
+
 型変換1
+# 変数 a の値を整数型に変換してください。
+
+a = int("20")
+print(a + 5)
+
 ループ1
+# 文字列 "Loop" を改行区切りで 5 回出力してください
+
+for i in range(5):
+    print("Loop")
+    
 ループ2
+# 0 から 7 までの整数を順に改行区切りで出力してください。
+
+for i in range(8):
+    print(i)
+
 ループ3
+# 3 から 7 までの整数を順に改行区切りで出力してください。
+
+for i in range(3, 8):
+    print(i)
+    
 標準入力1
+# 標準入力から 1 行の文字列が与えられるので、文字列をそのまま出力してください。
+
+line1 = input()
+
+print(line1)
+
 標準入力2
+# 標準入力から 2 行にわたって文字列が与えられるので、与えられた文字列をそのまま出力してください。
+line1 = input()
+line2 = input()
+print(line1)
+print(line2)
+
 入力データの利用1
+# 0 から N までの整数を順に改行区切りで出力してください。
+N = int(input())
+
+for i in range(N + 1):
+    print(i)
+    
 ステップアップ貯金
+N = int(input())
+M = int(input())
+
+for i in range(N, M + 1):
+    print(i)
 
 <Python体験メニュー10>
 出力1
+# 文字列 "pool" を出力してください
+
+print("pool")
+
 出力2
+# 文字列 "pool" を出力するようにコードを修正してください。
+
+print("pool")
+
 出力3
+# 文字列 "branch" を出力してください。
+print("branch")
+
 文字列リテラル1
+# 文字列 "paiza" を出力してください。
+
+print("paiza")
+
 文字列リテラル2
+# 文字列 "learning" を出力してください。
+
+print("learning")
+
 コメントアウト1
+# "b"を出力する行をコメントアウトしてください。
+
+print("a")
+# print("b")
+print("c")
+
 コメントアウト2
+# "a" 以外の文字列を出力する行をすべてコメントアウトしてください。
+
+print("a")
+# print("b")
+# print("c")
+
 変数1
+# 変数 a に 4 を代入してください。
+a = 4
+print(a)
+
 型変換1
+# 変数 a の値を整数型に変換してください。
+a = int("20")
+print(a + 5)
+
 ループ1
+# 文字列 "ABC" を 4 回出力してください
+
+for i in range(4):
+    print("ABC")
+    
 ループ2
+# 0 から 4 までの整数を順に改行区切りで出力してください。
+for i in range(5):
+    print(i)
+
 ループ3
+# 2 から 4 までの整数を順に改行区切りで出力してください。
+
+for i in range(2, 5):
+    print(i)
+
 ループ4
+# 3 から始めて、2 ずつ増やした整数を 9 以下まで順に出力してください。
+
+for i in range(3, 10, 2):
+    print(i)
+
 標準入力1
+# 標準入力から 1 行の文字列が与えられるので、文字列をそのまま出力してください。
+
+line1 = input()
+
+print(line1)
+
 標準入力2
+# 標準入力から 2 行にわたって文字列が与えられるので、与えられた文字列をそのまま出力してください。
+line1 = input()
+line2 = input()
+print(line1)
+print(line2)
+
 入力データの利用1
+# N 以上 M 以下の整数を順に改行区切りで出力してください。
+N = int(input())
+M = int(input())
+
+for i in range(N, M+1):
+    print(i)
+
 入力データの利用2
+# N から始めて 2 ずつ増やした整数を M 以下まで順に改行区切りで出力してください。
+N = int(input())
+M = int(input())
+
+for i in range(N, M+1, 2):
+    print(i)
+
 気になる倍数
+M = int(input())
+K = int(input())
+
+for i in range(K,M+1,K):
+    print(i)
 
 <Python体験メニュー11>
 出力1
@@ -776,3 +1098,18 @@ print(A[-1])
 標準入力3
 入力データの利用1
 テストの合格発表
+
+<CランクPython体験メニュー1>
+リスト1
+型変換1
+ループ1
+標準入力1
+標準入力2
+条件分岐1
+条件分岐2
+条件分岐3
+テスト結果：条件が簡単な場合1
+テスト結果：条件が簡単な場合2
+テスト結果
+
+
