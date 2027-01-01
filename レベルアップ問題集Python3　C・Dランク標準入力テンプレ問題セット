@@ -1403,6 +1403,22 @@ N回ループで以下を実行します。
 入力a_{i,j} (1 ≦ i ≦ M) (1 ≦ j ≦ N) を受け取ります。*/
 
 step3 整数の行列を2重ループで入力3
+H, W = map(int, input().split())
+a = []
+for i in range(H):
+    a.append(list(map(int, input().split())))
+print(H + 1)
+print(W + 1)
+for i in range(H):
+    for j in range(W):
+        print(a[i][j] + 1)
+/*2重ループでの入力の受け取り方
+整数入力 H、Wを受け取ります。
+要素数 (H, W) の2次元配列 a を用意します。
+H回ループで以下を実行します。
+W回ループで以下を実行します。
+入力a_{i,j} (1 ≦ i ≦ H) (1 ≦ j ≦ W) を受け取ります。*/
+
 step4 整数の行列を2重ループで入力4
 step5 整数の行列を2重ループで入力5
 step6 整数の行列を2重ループで入力6
